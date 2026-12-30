@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "dep_cycle",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T87.md",
+      "line": 9,
+      "card": "PBPH-T87",
+      "field": "parent",
+      "value": "PBPH-T86",
+      "message": "parent cycle: PBPH-T86 → PBPH-T87 → PBPH-T86"
+    }
+  ]
+}

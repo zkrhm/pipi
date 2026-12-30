@@ -1,0 +1,36 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/site.yaml",
+      "line": 4,
+      "field": "palette",
+      "value": "magenta",
+      "allowed": [
+        "amber",
+        "copper",
+        "coral",
+        "crimson",
+        "ember",
+        "forest",
+        "graphite",
+        "indigo",
+        "lime",
+        "mint",
+        "moss",
+        "navy",
+        "ocean",
+        "plum",
+        "rose",
+        "sky",
+        "slate",
+        "teal",
+        "violet",
+        "wine"
+      ],
+      "message": "palette: \"magenta\" is not allowed"
+    }
+  ]
+}

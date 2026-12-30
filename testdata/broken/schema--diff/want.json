@@ -1,0 +1,49 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 19,
+      "card": "PBPH-A43",
+      "field": "diff",
+      "message": "diff block has no `--- <label>` line before the old text",
+      "hint": "put the before text under a `--- <label>` line and the after text under a `+++ <label>` line"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 24,
+      "card": "PBPH-A43",
+      "field": "diff",
+      "message": "diff block has no `+++ <label>` line before the new text",
+      "hint": "put the before text under a `--- <label>` line and the after text under a `+++ <label>` line"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 28,
+      "card": "PBPH-A43",
+      "field": "start",
+      "value": "0",
+      "message": "start must be 1 or more"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 37,
+      "card": "PBPH-A43",
+      "field": "colour",
+      "value": "colour",
+      "allowed": [
+        "caption",
+        "start"
+      ],
+      "message": "unknown field \"colour\""
+    }
+  ]
+}

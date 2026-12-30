@@ -1,0 +1,91 @@
+{{define "page"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · {{.SiteTitle}}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>{{.CSS}}</style>
+</head>
+<body>
+{{if .Banner}}<div class="pipi-banner" role="alert"><b>pipi check: {{len .Banner}} problem(s)</b><ul>{{range .Banner}}<li><code>{{.}}</code></li>{{end}}</ul></div>
+{{end}}{{if .Crumbs}}<nav class="pipi-crumbs" aria-label="Breadcrumb">{{range $i, $c := .Crumbs}}{{if $i}} › {{end}}<a href="{{$c.Href}}">{{$c.Label}}</a>{{end}}</nav>
+{{end}}<button type="button" id="navtoggle" aria-expanded="false" aria-controls="nav">{{.T.Sections}}</button>
+<div class="layout">
+<nav id="nav" aria-label="{{.T.Sections}}">
+<div class="brand">{{.SiteTitle}}<br><small>{{if .AsOf}}status {{.AsOf}} · {{end}}rev {{.Rev}}</small></div>
+{{range .Sections}}<a{{if .Sub}} class="sub"{{end}} href="#{{.ID}}"><span class="no">{{.No}}</span><span class="lbl">{{.Title}}</span>{{if .Open}}<span class="bdg" title="{{.Open}} {{$.T.OpenWork}}" aria-label="{{.Open}} {{$.T.OpenWork}}">● {{.Open}}</span>{{end}}</a>
+{{end}}<div class="legend"><b>{{.T.Legend}}</b><br><span class="bdg">● n</span> {{.T.OpenWork}}<br>{{.T.LegendInfo}}</div>
+</nav>
+<main>
+<header class="hero">{{if .Eyebrow}}<div class="eyebrow">{{.Eyebrow}}</div>{{end}}<h1>{{.Title}}</h1>{{if .Sub}}
+<p class="sub">{{.Sub}}</p>{{end}}</header>
+{{range .Intro}}{{.}}
+{{end}}{{range .Sections}}<section id="{{.ID}}"><h2><span class="no">{{.No}}</span> {{.Title}}</h2>
+{{range .Blocks}}{{.}}
+{{end}}</section>
+{{end}}</main>
+</div>
+<button type="button" id="ffab" class="ffab" aria-expanded="false" hidden>Filter<span class="fbadge" hidden></span></button>
+<script>{{.JS}}</script>
+</body>
+</html>
+{{end}}
+
+{{define "callout"}}<div class="callout {{.Kind}}" role="note"><b>{{.Title}}</b>{{if .Rest}} {{.Rest}}{{end}}{{range .More}}{{.}}{{end}}</div>{{end}}
+
+{{define "cards"}}{{if .Filters}}<div class="fblock">
+<button type="button" class="fopen" hidden>Filter</button>
+<div class="fpanel" role="dialog" aria-label="Filter" hidden><div class="fphead"><h3 tabindex="-1">{{.Title}}</h3><button type="button" class="fclose" aria-label="{{.T.Close}}">×</button></div>
+<div class="fctl"><div class="fsearch"><label class="fsel"><span>{{.T.Find}}</span><input type="search" class="fq" autocomplete="off" spellcheck="false" data-nf="{{.T.NotFound}}"></label><span class="fqmsg" role="status"></span></div>{{range $f := .Filters}}{{if $f.Multi}}<div class="fsys" role="group" aria-label="{{$f.Label}}"><span>{{$f.Label}}</span>{{range $f.Opts}}<button type="button" class="fbtn" data-f="{{$f.Key}}" data-v="{{.Value}}" aria-pressed="false">{{.Label}} ({{.N}})</button>{{end}}</div>{{else}}<label class="fsel"><span>{{.Label}}</span><select data-f="{{.Key}}"><option value="">{{$.T.All}} ({{$.N}})</option>{{range .Opts}}<option value="{{.Value}}">{{.Label}} ({{.N}})</option>{{end}}</select></label>{{end}}{{end}}<div class="ffoot"><span class="fcount" aria-live="polite" data-of="{{.T.Of}}"></span><span class="fbtns"><button type="button" class="fdl">{{.T.Download}}</button><button type="button" class="freset" hidden>{{.T.Reset}}</button></span></div></div>
+</div>
+<div class="cards">
+{{range .Cards}}{{.}}
+{{end}}</div>
+</div>{{else}}<div class="cards">
+{{range .Cards}}{{.}}
+{{end}}</div>{{end}}{{end}}
+
+{{define "card"}}<article class="card{{if .Done}} done{{end}}" id="{{.Anchor}}"{{.Keys}}><div class="chead"><span class="cid">{{.ID}}</span>{{with .Src}} <span class="eid eid-{{.Class}}">{{.Text}}</span>{{end}}{{with .TypeLabel}} <span class="chip todo">{{.}}</span>{{end}} <span class="sys c-{{.System}}">{{.SystemLabel}}</span> <span class="chip {{.Status}}"><i aria-hidden="true">{{.Symbol}}</i>{{.StatusLabel}}</span></div>
+<h4 class="head">{{.Title}}</h4>{{with .Work}}<p class="work">{{.}}</p>{{end}}
+{{range .Parts}}{{.}}
+{{end}}{{range .Links}}<div class="rel"><span class="rlab">{{.Label}}</span>{{.Chips}}</div>
+{{end}}{{if .Who}}<div class="who">{{range .Owners}}{{template "own" .}}{{end}}</div>
+{{end}}</article>{{end}}
+
+{{define "pics"}}<div class="pics">{{range .}}<figure class="pic"><div class="pic-box">{{.Img}}</div>{{with .Cap}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}</div>{{end}}
+
+{{define "own"}}<span class="own{{if .Mark}} mach{{end}}">{{.Mark}}{{.Name}}</span>{{end}}
+
+{{define "field"}}<p class="fld"><b>{{.Label}}.</b> {{.Body}}</p>{{end}}
+
+{{define "ask"}}<div class="fld ask"><b>{{.Label}}.</b> {{range .Owners}}{{template "own" .}} {{end}}{{.Body}}{{if .Widgets}} <span class="wlab">{{.T.Widget}}</span>{{range .Widgets}} <span class="wchip">{{.}}</span>{{end}}{{end}}</div>{{end}}
+
+{{define "kpi"}}<figure class="cfig"><div class="pair">{{range .Tiles}}<div class="bn{{if .Accent}} accent{{end}}"><div class="num">{{.Num}}</div><div class="lab">{{.Lab}}</div>{{if .Sub}}<div class="sub">{{.Sub}}</div>{{end}}</div>{{end}}</div>{{if .Caption}}<p class="figcap">{{.Caption}}</p>{{end}}</figure>{{end}}
+
+{{define "options"}}<div class="optlab">{{.T.Options}}</div>
+<div class="opts">{{range .Items}}<div class="opt{{if .Rec}} rec{{end}}"><b>{{.Title}}</b>{{if .What}}<span><i class="k">{{$.T.What}}</i> {{.What}}</span>{{end}}{{if .Risk}}<span><i class="k">{{$.T.Risk}}</i> {{.Risk}}</span>{{end}}{{if .Rec}}<em class="recbadge">{{$.T.Rec}}</em>{{end}}</div>{{end}}</div>{{end}}
+
+{{define "details"}}<details class="tech"><summary>{{.T.Details}}{{if .Label}} <span class="lang">{{.Label}}</span>{{end}}</summary><div class="codewrap"><pre><code{{if .Lang}} class="language-{{.Lang}}"{{end}}>{{.Code}}</code></pre><button type="button" class="copy">{{.T.Copy}}</button></div></details>{{end}}
+
+{{define "diff"}}<figure class="diff">{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}<div class="dbox"><div class="dhead">{{if .Label}}<span class="lang">{{.Label}}</span>{{end}}<span class="dstat"><span class="dadd">+{{.Adds}}</span> <span class="ddel">−{{.Dels}}</span></span></div><div class="dscroll"><div class="dgrid"><div class="dl dcols"><span class="dfrom">{{.Before}}</span><span class="dto">{{.After}}</span></div>{{range .Segs}}{{if .Fold}}<details class="dfold"><summary>{{len .Rows}} {{$.T.Unchanged}}</summary>{{template "drows" .Rows}}</details>{{else}}{{template "drows" .Rows}}{{end}}{{end}}</div></div></div></figure>{{end}}
+
+{{define "drows"}}{{range .}}<div class="dl">{{template "dcell" .L}}{{template "dcell" .R}}</div>{{end}}{{end}}
+
+{{define "dcell"}}<span class="dn{{if .Class}} {{.Class}}{{end}}">{{if .No}}{{.No}}{{end}}</span><span class="ds{{if .Class}} {{.Class}}{{end}}">{{.Sign}}</span><span class="dc{{if .Class}} {{.Class}}{{end}}">{{.Code}}</span>{{end}}
+
+{{define "details-kv"}}<details class="tech"><summary>{{.T.Details}}</summary><dl class="kv">{{range .Rows}}<dt>{{.Key}}</dt><dd>{{.Val}}</dd>{{end}}</dl></details>{{end}}
+
+{{define "table"}}{{if .Fold}}<details class="tblfold"><summary>{{.Caption}}</summary>{{else}}<figure class="tblfig">{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}{{end}}<div class="scroll"><table class="tbl">{{if .Head}}<thead>{{range .Head}}<tr>{{range .}}<th>{{.}}</th>{{end}}</tr>{{end}}</thead>{{end}}<tbody>{{range .Body}}<tr>{{range .}}<td>{{.}}</td>{{end}}</tr>{{end}}</tbody></table></div>{{if .Fold}}</details>{{else}}</figure>{{end}}{{end}}
+
+{{define "bars"}}<figure class="bars">{{range .Rows}}<div class="brow{{if .Highlight}} hi{{end}}"><span class="blab">{{.Label}}</span><span class="btrack"><span class="bfill" style="{{.Width}}"></span></span><span class="bval">{{.Text}}</span></div>{{end}}{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}</figure>{{end}}
+
+{{define "d2"}}<figure class="d2fig"><div class="d2-light">{{.Light}}</div><div class="d2-dark">{{.Dark}}</div>{{with .Caption}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}
+{{define "flow"}}<figure class="flow">{{range .Lanes}}<div class="flow-lane">{{with .Name}}<div class="flow-name">{{.}}</div>{{end}}<ol class="flow-row">{{range .Steps}}<li class="flow-step">{{with .Edge}}<span class="flow-edge">{{.}}</span>{{end}}<div class="flow-box{{with .Status}} {{.}}{{end}}{{if .Unknown}} unk{{end}}"><span class="flow-title">{{with .Symbol}}<i aria-hidden="true">{{.}}</i>{{end}}<span>{{.Title}}</span></span>{{with .Text}}<span class="flow-text">{{.}}</span>{{end}}</div></li>{{end}}</ol></div>{{end}}{{with .Caption}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}
+{{define "seriesbars"}}<figure class="bars">{{with .Legend}}<ul class="bkey">{{range .}}<li><i class="sw {{.Class}}" aria-hidden="true"></i>{{.Name}}</li>{{end}}</ul>{{end}}{{range .Rows}}<div class="brow{{if not $.Stacked}} grp{{end}}"><span class="blab">{{.Label}}</span>{{if $.Stacked}}<span class="btrack"><span class="bfill stk" style="{{.Width}}">{{range .Segs}}<span class="seg {{.Class}}" style="{{.Width}}" title="{{.Title}}"></span>{{end}}</span></span><span class="bval">{{.Text}}</span>{{else}}<span class="bgrp">{{range .Segs}}<span class="bsub"><span class="btrack"><span class="bfill {{.Class}}" style="{{.Width}}" title="{{.Title}}"></span></span><span class="bval">{{.Text}}</span></span>{{end}}</span>{{end}}</div>{{end}}{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}</figure>{{end}}
+
+{{define "subtasks"}}<div class="subs"><div class="subhead">{{.T.SubTasks}} · {{.Done}} {{.T.Of}} {{.N}} {{.T.Done}}</div><ul class="sublist">{{range .Rows}}<li class="subrow"><div class="subline"><span class="chip {{.Status}}"><i aria-hidden="true">{{.Symbol}}</i>{{.StatusLabel}}</span>{{with .ID}} <span class="subid">{{.}}</span>{{end}}<span class="subtask">{{.Task}}</span>{{range .Owners}} {{template "own" .}}{{end}}</div>{{with .Result}}<div class="subres">{{.}}</div>{{end}}{{with .Detail}}<details class="tech subdet"><summary>{{$.T.Steps}}</summary><pre>{{.}}</pre></details>{{end}}</li>{{end}}</ul></div>{{end}}
+
+{{define "progress"}}<figure class="progfig">{{with .Total}}<div class="ptot"><span class="ppct">{{.Pct}}%</span><span class="pnum">{{.Done}} / {{.All}} {{$.T.Done}} · <b>{{.Open}} {{$.T.Open}}</b></span></div><div class="pbar big" role="img" aria-label="{{.Done}} / {{.All}} {{$.T.Done}}">{{range .Segs}}<span class="pseg {{.Status}}" style="{{.Width}}" title="{{.Label}}: {{.N}}"></span>{{end}}</div><p class="pkey">{{range .Segs}}<span class="chip {{.Status}}">{{.Symbol}} {{.Label}} {{.N}}</span> {{end}}</p>{{end}}{{if gt (len .Rows) 1}}<div class="prows">{{range .Rows}}<div class="prow"><span class="plab">{{.Mark}}{{.Label}}</span><span class="pbar">{{range .Segs}}<span class="pseg {{.Status}}" style="{{.Width}}" title="{{.Label}}: {{.N}}"></span>{{end}}</span><span class="pval">{{.Done}}/{{.All}}{{if .Open}} · <b>{{.Open}} {{$.T.Open}}</b>{{else}} ✓{{end}}</span></div>{{end}}</div>{{end}}{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}</figure>{{end}}
+
+{{define "dag"}}<figure class="dagfig">{{if .Empty}}<p class="figcap">{{.T.NoTasks}}</p>{{else}}<div class="scroll"><svg class="dag" width="{{.W}}" height="{{.H}}" viewBox="0 0 {{.W}} {{.H}}" role="img" aria-label="{{.Aria}}"><defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>{{range .Bands}}<rect class="band{{with .Sys}} {{.}}{{end}}" x="0" y="{{.Y}}" width="{{$.W}}" height="{{.H}}" rx="8"/><text class="bandlab{{with .Sys}} {{.}}{{end}}" x="12" y="{{.LY}}">{{.Label}}</text>{{end}}{{range .Edges}}<path class="e{{if .Done}} done{{end}}" d="{{.D}}" marker-end="url(#dag-arrow)"/>{{end}}{{range .Nodes}}<a href="#{{.Anchor}}"><title>{{.Title}}</title><rect class="n {{.Status}}{{with .Sys}} {{.}}{{end}}{{if .Ghost}} ghost{{end}}{{with .Type}} k-{{.}}{{end}}" x="{{.X}}" y="{{.Y}}" width="172" height="46" rx="{{.RX}}"/><text class="nid" x="{{.TX}}" y="{{.TY}}">{{.Symbol}} {{if .Type}}<tspan class="k-{{.Type}}">{{.Glyph}}</tspan> {{end}}{{.Label}}</text><text class="nt" x="{{.TX}}" y="{{.T2Y}}">{{.Sub}}</text></a>{{end}}</svg></div><div class="dagkey">{{range .Groups}}<div class="dkg">{{if .Label}}<p class="dkh{{with .Sys}} {{.}}{{end}}">{{.Label}}</p>{{end}}<ul>{{range .Items}}<li>{{with .Num}}<b class="dk-n">{{.}}</b> {{end}}<a class="dk-id" href="#{{.Anchor}}">{{.ID}}</a> <span class="chip {{.Status}}"><i aria-hidden="true">{{.Symbol}}</i>{{.StatusLabel}}</span> <span class="dk-t">{{.Title}}</span></li>{{end}}</ul></div>{{end}}</div>{{end}}{{if .Caption}}<figcaption>{{.Caption}}</figcaption>{{end}}</figure>{{end}}

@@ -1,0 +1,50 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 7,
+      "card": "PBPH-A43",
+      "field": "owner",
+      "value": "owner",
+      "allowed": [
+        "id",
+        "kind",
+        "type",
+        "parent",
+        "relates",
+        "system",
+        "status",
+        "label",
+        "owners",
+        "section",
+        "src",
+        "widgets",
+        "depends_on"
+      ],
+      "message": "unknown field \"owner\""
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 9,
+      "card": "PBPH-A43",
+      "field": "widgets",
+      "value": "six-oh-eight",
+      "message": "widgets must be a list"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 11,
+      "card": "PBPH-A43",
+      "field": "title",
+      "message": "card has no title",
+      "hint": "the body starts with ### <title>"
+    }
+  ]
+}

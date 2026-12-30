@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lintas · Dashboard Dirjen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>/* Dirjen look: sticky numbered nav + one reading column. Colors are keyed by
+   theme names (status keys, c-<system>), never written by agents. */
+:root{
+ --bg:#f3f5f8;--panel:#ffffff;--panel2:#eaeef4;--ink:#14202e;--ink2:#44566b;--ink3:#6b7b8e;--line:#d5dce6;--line2:#b4c0cf;
+ --accent:#1f4fbf;--accent-ink:#ffffff;
+ --ok:#1b7a43;--ok-bg:#e1f3e8;--warn:#9a5d00;--warn-bg:#fbefd5;--bad:#b3261e;--bad-bg:#fbe3e0;--wait:#5b4bb5;--wait-bg:#ebe8fa;--info:#2d6a9f;--info-bg:#e1eef9;--na:#6b7b8e;--na-bg:#e9edf2;--prog:#1f4fbf;--prog-bg:#e1e9fb;
+ --l-puhh:#2a6fbb;--l-puhh-bg:#dfeaf8;--l-pashut:#13806f;--l-pashut-bg:#dcf1ec;--l-pbph:#7449b5;--l-pbph-bg:#ebe3f7;--l-shk:#b0602a;--l-shk-bg:#f8e8dc;
+ --hl-k:#7449b5;--hl-s:#1b7a43;--hl-n:#9a5d00;--hl-c:#6b7b8e;--hl-f:#1f4fbf;--hl-t:#13806f;--hl-v:#b0602a;
+ --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f161f;--panel:#16202c;--panel2:#1d2a39;--ink:#e6edf5;--ink2:#a9b8c9;--ink3:#8394a8;--line:#2a3a4d;--line2:#3d5068;
+ --accent:#7ba3ff;--accent-ink:#0b1220;
+ --ok:#5fcf8b;--ok-bg:#173826;--warn:#f0b254;--warn-bg:#3a2c12;--bad:#ff8a80;--bad-bg:#40191a;--wait:#b5a8ff;--wait-bg:#272248;--info:#7fbaf0;--info-bg:#152c42;--na:#8394a8;--na-bg:#212e3d;--prog:#7ba3ff;--prog-bg:#182a52;
+ --l-puhh:#6fa9ec;--l-puhh-bg:#172c45;--l-pashut:#4cc4b0;--l-pashut-bg:#12332e;--l-pbph:#b394ee;--l-pbph-bg:#2a2045;--l-shk:#e89a62;--l-shk-bg:#402816;
+ --hl-k:#b394ee;--hl-s:#5fcf8b;--hl-n:#f0b254;--hl-c:#8394a8;--hl-f:#7ba3ff;--hl-t:#4cc4b0;--hl-v:#e89a62;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f161f;--panel:#16202c;--panel2:#1d2a39;--ink:#e6edf5;--ink2:#a9b8c9;--ink3:#8394a8;--line:#2a3a4d;--line2:#3d5068;
+ --accent:#7ba3ff;--accent-ink:#0b1220;
+ --ok:#5fcf8b;--ok-bg:#173826;--warn:#f0b254;--warn-bg:#3a2c12;--bad:#ff8a80;--bad-bg:#40191a;--wait:#b5a8ff;--wait-bg:#272248;--info:#7fbaf0;--info-bg:#152c42;--na:#8394a8;--na-bg:#212e3d;--prog:#7ba3ff;--prog-bg:#182a52;
+ --l-puhh:#6fa9ec;--l-puhh-bg:#172c45;--l-pashut:#4cc4b0;--l-pashut-bg:#12332e;--l-pbph:#b394ee;--l-pbph-bg:#2a2045;--l-shk:#e89a62;--l-shk-bg:#402816;
+ --hl-k:#b394ee;--hl-s:#5fcf8b;--hl-n:#f0b254;--hl-c:#8394a8;--hl-f:#7ba3ff;--hl-t:#4cc4b0;--hl-v:#e89a62;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--panel2);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav#nav{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:18px 12px 18px 16px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
+.brand{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:12px}
+.brand small{font-weight:400;color:var(--ink3);font-family:var(--mono);font-size:11px}
+nav#nav a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink2);text-decoration:none}
+nav#nav a:hover{background:var(--panel2)}
+nav#nav .no{font-family:var(--mono);font-size:11px;color:var(--ink3);min-width:1.6em}
+nav#nav .lbl{flex:1;min-width:0}
+main{padding:28px 16px 64px clamp(16px,3vw,40px);min-width:0;max-width:1180px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:.2em 0 .15em;text-wrap:balance}
+.sub{color:var(--ink2);margin:0;max-width:68ch}
+section{margin-top:44px}
+h2{font-size:22px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;text-wrap:balance;border-bottom:1px solid var(--line);padding-bottom:8px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--ink3);font-weight:600}
+h3{font-size:16px;margin:26px 0 8px}
+p{max-width:80ch}
+.callout{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:10px 14px;margin:14px 0}
+.callout p{margin:6px 0 0}
+.callout.notice{border-color:var(--info);background:var(--info-bg)}
+.callout.warn{border-color:var(--warn);background:var(--warn-bg)}
+.callout.act{border-color:var(--bad);background:var(--bad-bg)}
+.callout.act>b:first-child::before{content:"● ";color:var(--bad)}
+.chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;line-height:1.5}
+.chip i{font-style:normal;font-family:var(--mono)}
+.chip.ok{color:var(--ok);background:var(--ok-bg)}.chip.warn{color:var(--warn);background:var(--warn-bg)}.chip.bad{color:var(--bad);background:var(--bad-bg)}.chip.wait{color:var(--wait);background:var(--wait-bg)}.chip.na{color:var(--na);background:var(--na-bg)}.chip.prog{color:var(--prog);background:var(--prog-bg)}.chip.info{color:var(--info);background:var(--info-bg)}.chip.todo{color:var(--ink2);background:var(--panel2)}
+.ref{display:inline-flex;gap:3px;align-items:baseline;font-family:var(--mono);font-size:.86em;font-weight:600;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:0 6px;white-space:nowrap;color:var(--ink2)}
+.ref i{font-style:normal}
+.ref.ok{color:var(--ok);background:var(--ok-bg)}.ref.warn{color:var(--warn);background:var(--warn-bg)}.ref.bad{color:var(--bad);background:var(--bad-bg)}.ref.wait{color:var(--wait);background:var(--wait-bg)}.ref.na{color:var(--na);background:var(--na-bg)}.ref.prog{color:var(--prog);background:var(--prog-bg)}.ref.info{color:var(--info);background:var(--info-bg)}.ref.todo{background:var(--panel2)}
+.ref.none{font-weight:400;border-style:dashed}
+.pipi-banner{position:sticky;top:0;z-index:30;background:var(--bad-bg);color:var(--bad);border-bottom:2px solid var(--bad);padding:8px 16px;font-size:13px;max-height:40vh;overflow:auto}
+.pipi-banner ul{margin:4px 0 0;padding-left:18px}.pipi-banner code{background:none;color:var(--ink)}
+.pipi-crumbs{position:sticky;top:0;z-index:25;box-sizing:border-box;height:32px;font-size:13px;line-height:19px;padding:6px 16px;color:var(--ink3);background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:has(.pipi-crumbs){scroll-padding-top:48px}
+.pipi-crumbs~.layout nav#nav{top:32px;height:calc(100vh - 32px)}
+.pipi-crumbs a{color:var(--accent)}
+.sys{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;background:var(--na-bg);color:var(--na)}
+.sys.c-puhh{background:var(--l-puhh-bg);color:var(--l-puhh)}.sys.c-pashut{background:var(--l-pashut-bg);color:var(--l-pashut)}.sys.c-pbph{background:var(--l-pbph-bg);color:var(--l-pbph)}.sys.c-shk{background:var(--l-shk-bg);color:var(--l-shk)}
+.own{font-size:11.5px;border:1px solid var(--line2);border-radius:5px;padding:0 6px;white-space:nowrap;display:inline-block;margin:1px 2px 1px 0}
+.own.mach{border-style:dashed}.mk{font-style:normal}
+.eid{font-family:var(--mono);font-size:10.5px;color:var(--ink3);border:1px dashed var(--line2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.eid.eid-new{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font-weight:600}
+.eid.eid-upd{background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:600}
+.cards{display:flex;flex-direction:column;gap:16px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px;min-width:0}
+.card>p{margin:0;max-width:none}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cid{font-family:var(--mono);font-weight:600;font-size:13px}
+.head{margin:0;font-size:17px;line-height:1.35;text-wrap:balance;font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-top:6px}
+.rlab{font-size:12px;font-weight:600;color:var(--ink3)}
+.wlab{font-size:12px;color:var(--ink3);margin-right:2px}
+.wchip{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:5px;padding:0 7px;background:var(--panel2);color:var(--ink)}
+.fld{margin:0;font-size:14px;max-width:none}
+.fld.ask{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.cfig{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.figcap{font-size:12.5px;color:var(--ink2);margin:8px 0 0;max-width:none}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.bn{flex:1 1 220px;min-width:0;border-radius:8px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
+.bn.accent{border-color:var(--accent)}
+.bn .num{font-size:28px;font-weight:700;line-height:1.1}
+.bn.accent .num{color:var(--accent)}
+.bn .lab{font-size:13px;margin-top:4px}
+.bn .sub{font-size:12px;color:var(--ink2);margin-top:2px}
+.optlab{font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;min-width:0}
+.opt b{font-size:13.5px}.opt span{color:var(--ink2);overflow-wrap:anywhere}
+.opt i.k{font-style:normal;font-weight:600;color:var(--ink)}
+.opt.rec{border-color:var(--accent);border-width:2px}
+.recbadge{font-style:normal;font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:0 6px;align-self:flex-start}
+details.tech{border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
+details.tech>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px}
+details.tech>summary::-webkit-details-marker{display:none}
+details.tech>summary::before{content:"";width:6px;height:6px;border:solid var(--ink3);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details.tech[open]>summary::before{transform:rotate(45deg)}
+details.tech>summary:hover{background:var(--panel2)}
+details.tech[open]>summary{margin:0;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+details.tech .lang,.dhead .lang{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:0 5px}
+details.tech .codewrap{margin:0}
+.subs{display:flex;flex-direction:column;gap:6px;min-width:0}
+.subhead{font-size:12px;font-weight:600;color:var(--ink2)}
+.sublist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.subrow{border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+.subline{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px;min-width:0}
+.subid{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.subtask{flex:1 1 12em;min-width:0;overflow-wrap:anywhere}
+.subres{font-size:12.5px;color:var(--ink3);margin-top:3px;overflow-wrap:anywhere}
+.subrow details.subdet{margin-top:6px}
+details.subdet pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px}
+details.tech pre{margin:0;border:0;border-radius:0 0 8px 8px;background:var(--panel2);line-height:1.5}
+.diff{margin:14px 0;min-width:0}
+.diff figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.dbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.dhead{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:12px}
+.dstat{margin-left:auto;font-weight:600}.dadd{color:var(--ok)}.ddel{color:var(--bad)}
+.dscroll{overflow-x:auto}
+.dgrid{min-width:640px;font-family:var(--mono);font-size:12.5px;line-height:1.5}
+.dl{display:grid;grid-template-columns:5ch 2.5ch minmax(0,1fr) 5ch 2.5ch minmax(0,1fr)}
+.dl>:nth-child(4){border-left:1px solid var(--line)}
+.dcols{border-bottom:1px solid var(--line);font-size:12px;font-weight:600}
+.dcols>span{grid-column:span 3;padding:5px 12px}.dcols>.dto{grid-column:4/span 3;border-left:1px solid var(--line)}
+.dfrom{color:var(--bad)}.dto{color:var(--ok)}
+.dn{padding-right:1ch;text-align:right;color:var(--ink3);user-select:none}
+.ds{text-align:center;user-select:none}
+.dc{padding-right:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dl>.del{background:var(--bad-bg)}.dl>.add{background:var(--ok-bg)}
+.dn.del,.ds.del{color:var(--bad)}.dn.add,.ds.add{color:var(--ok)}
+.dl>.gap{background:repeating-linear-gradient(135deg,var(--panel2) 0 4px,transparent 4px 8px)}
+.dc mark{color:inherit;border-radius:2px}
+.dc.del mark{background:color-mix(in srgb,var(--bad) 28%,transparent)}
+.dc.add mark{background:color-mix(in srgb,var(--ok) 28%,transparent)}
+.dfold>summary{list-style:none;cursor:pointer;padding:3px 12px;background:var(--info-bg);color:var(--info);font-family:var(--sans);font-size:12px;text-align:center}
+.dfold>summary::-webkit-details-marker{display:none}
+.dfold>summary:hover{text-decoration:underline}
+.dfold[open]>summary{display:none}
+.hl-k{color:var(--hl-k);font-weight:600}.hl-s{color:var(--hl-s)}.hl-n{color:var(--hl-n)}.hl-c{color:var(--hl-c);font-style:italic}.hl-f{color:var(--hl-f)}.hl-t{color:var(--hl-t)}.hl-v{color:var(--hl-v)}
+dl.kv{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:6px 16px;margin:0;padding:10px 12px 12px;font-size:13px}
+dl.kv dt{color:var(--ink2);font-weight:600}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:6px}}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2)}
+details[open]>summary{margin-bottom:10px}
+.codewrap{position:relative;margin:8px 0}
+pre{margin:8px 0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 78px 10px 12px;overflow-x:auto;font-family:var(--mono);font-size:12.5px}
+pre code{background:none;padding:0}
+.copy{position:absolute;top:6px;right:6px;font:inherit;font-size:11.5px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:5px;padding:2px 8px;cursor:pointer}
+#navtoggle{display:none;font:inherit;font-size:12.5px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer}
+@media (max-width:900px){
+ .layout{display:block}
+ #navtoggle{display:block;position:sticky;top:0;z-index:20;width:100%;padding:10px 16px;text-align:left;border-width:0 0 1px}
+ nav#nav{position:fixed;z-index:19;top:40px;left:0;right:0;height:auto;max-height:calc(100vh - 44px);display:none;border-right:0;border-bottom:1px solid var(--line2)}
+ nav#nav.open{display:flex}
+ .pipi-crumbs~#navtoggle{top:32px}
+ .pipi-crumbs~.layout nav#nav{top:72px;height:auto;max-height:calc(100vh - 76px)}
+ main{padding-left:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav#nav a.sub{padding-left:26px;font-size:13px}
+nav#nav a.sub .no{min-width:2.6em}
+.bdg{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);white-space:nowrap}
+.legend{margin-top:auto;padding-top:14px;font-size:12px;color:var(--ink3);line-height:1.9}
+.scroll{overflow-x:auto;max-width:100%}
+.tblfig,.bars,.dagfig,.progfig{margin:14px 0}
+.progfig{max-width:760px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ptot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ppct{font-size:30px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pnum{font-size:14px;color:var(--ink2)}.pnum b{color:var(--warn)}
+.pbar{display:flex;height:12px;background:var(--panel2);border-radius:4px;overflow:hidden;gap:1px}
+.pbar.big{height:18px}
+.pseg{display:block;height:100%;background:var(--line2)}
+.pseg.ok{background:var(--ok)}.pseg.na{background:var(--na)}.pseg.prog{background:var(--prog)}.pseg.info{background:var(--info)}.pseg.wait{background:var(--wait)}.pseg.warn{background:var(--warn)}.pseg.bad{background:var(--bad)}.pseg.todo{background:var(--line2)}
+.pkey{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.prows{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(90px,24%) 1fr minmax(112px,auto);gap:10px;align-items:center;font-size:13px}
+.plab{color:var(--ink2)}
+.pval{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap;text-align:right}.pval b{color:var(--warn);font-weight:600}
+.progfig figcaption{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+@media (max-width:560px){.prow{grid-template-columns:1fr auto;row-gap:4px}.prow .pbar{grid-column:1/-1;grid-row:2}}
+.tblfig figcaption,.bars figcaption,.dagfig figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.dagkey{display:grid;gap:10px;margin-top:12px;font-size:13px}
+.dkh{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink3);margin:0 0 4px}
+.dkh.c-puhh{color:var(--l-puhh)}.dkh.c-pashut{color:var(--l-pashut)}.dkh.c-pbph{color:var(--l-pbph)}.dkh.c-shk{color:var(--l-shk)}
+.dkg ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.dkg li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}
+.dk-id{font-family:var(--mono);font-weight:600;font-size:12px;white-space:nowrap}
+.dk-n{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.dk-t{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;color:var(--ink2)}
+.tblfold{margin:14px 0}.tblfold summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.tbl{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--panel2);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2)}
+/* One column set per figure: rows are subgrids, so every row's value column lines up. */
+.bars{display:grid;grid-template-columns:minmax(90px,32%) 1fr auto;gap:6px 10px;max-width:760px}
+.brow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:13px}
+.blab{color:var(--ink2)}
+.btrack{height:14px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bfill{display:block;height:100%;background:var(--line2);border-radius:4px}
+/* Series colours come from the highlight palette, which has light and dark values; ser0..ser5 in order. */
+.ser0{background:var(--hl-f)}.ser1{background:var(--hl-s)}.ser2{background:var(--hl-n)}.ser3{background:var(--hl-k)}.ser4{background:var(--hl-v)}.ser5{background:var(--hl-t)}
+.bfill.stk{display:flex;background:none}
+.seg{display:block;height:100%}
+.bgrp{grid-column:2/-1;display:grid;grid-template-columns:subgrid;row-gap:4px;min-width:0}
+.bsub{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.bsub .btrack{height:9px}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 4px;padding:0;list-style:none;font-size:12.5px;color:var(--ink2)}
+.bkey .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars>.bkey,.bars>figcaption{grid-column:1/-1}
+.brow.hi .bfill{background:var(--accent)}.brow.hi .blab{color:var(--ink);font-weight:600}
+.bval{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+.d2fig{margin:14px 0}
+.d2fig>div{overflow-x:auto}
+.d2fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+/* Pictures in a row: each keeps its own vertical scroll, the row scrolls sideways. */
+.pics{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.pic{flex:0 0 min(340px,85%);margin:0;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start}
+.pic-box{max-height:70vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.pic-box img{margin:0;border:0;border-radius:0;width:100%}
+.pic figcaption{font-size:13px;line-height:1.45;color:var(--ink2)}
+.pics:focus-visible,.pic-box:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.d2fig figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.d2fig .d2-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d2fig .d2-light{display:none}:root:not([data-theme="light"]) .d2fig .d2-dark{display:block}}
+:root[data-theme="dark"] .d2fig .d2-light{display:none}
+:root[data-theme="dark"] .d2fig .d2-dark{display:block}
+.flow{margin:14px 0}
+.flow figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.flow-lane+.flow-lane{margin-top:14px}
+.flow-name{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.flow-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;list-style:none;margin:0;padding:0}
+.flow-step{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.flow-step:not(:first-child)::before{content:"→";color:var(--ink3);font-size:16px;line-height:1}
+.flow-edge{font-family:var(--mono);font-size:11.5px;color:var(--ink2);overflow-wrap:anywhere}
+.flow-box{display:flex;flex-direction:column;gap:2px;flex-shrink:0;min-width:0;max-width:260px;padding:8px 10px;border:1px solid var(--s,var(--line2));border-radius:8px;background:var(--panel);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.flow-box.unk{border-style:dashed;background:var(--bg);color:var(--ink3)}
+.flow-box.ok{--s:var(--ok)}.flow-box.warn{--s:var(--warn)}.flow-box.bad{--s:var(--bad)}.flow-box.wait{--s:var(--wait)}.flow-box.na{--s:var(--na)}.flow-box.prog{--s:var(--prog)}.flow-box.info{--s:var(--info)}.flow-box.todo{--s:var(--ink2)}
+.flow-title{display:flex;gap:4px;align-items:baseline}
+.flow-title i{flex:none;font-style:normal;font-family:var(--mono);color:var(--s,var(--ink2))}
+.flow-text{font-size:12.5px;color:var(--ink2)}
+@media (max-width:560px){
+ .flow-row{flex-direction:column;align-items:stretch;gap:0}
+ .flow-step{flex-direction:column;align-items:stretch;gap:2px}
+ .flow-step:not(:first-child)::before{content:"↓";text-align:center}
+ .flow-edge{text-align:center}
+ .flow-box{max-width:none}
+}
+svg.dag{display:block;font-family:var(--sans)}
+svg.dag .e{fill:none;stroke:var(--line2);stroke-width:1.4}
+svg.dag .e.done{stroke-dasharray:4 3}
+svg.dag marker path{fill:var(--line2)}
+svg.dag rect.n{fill:var(--panel);stroke:var(--na);stroke-width:1.4}
+svg.dag rect.n.c-puhh{stroke:var(--l-puhh)}svg.dag rect.n.c-pashut{stroke:var(--l-pashut)}svg.dag rect.n.c-pbph{stroke:var(--l-pbph)}svg.dag rect.n.c-shk{stroke:var(--l-shk)}
+svg.dag rect.band{fill:var(--panel2);fill-opacity:.5;stroke:var(--line);stroke-width:1}
+svg.dag .bandlab{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;fill:var(--ink3)}
+svg.dag .bandlab.c-puhh{fill:var(--l-puhh)}svg.dag .bandlab.c-pashut{fill:var(--l-pashut)}svg.dag .bandlab.c-pbph{fill:var(--l-pbph)}svg.dag .bandlab.c-shk{fill:var(--l-shk)}
+svg.dag rect.n.ghost{stroke-dasharray:4 3;fill:var(--bg)}
+svg.dag rect.ok{fill:var(--ok-bg)}svg.dag rect.warn{fill:var(--warn-bg)}svg.dag rect.bad{fill:var(--bad-bg)}svg.dag rect.wait{fill:var(--wait-bg)}svg.dag rect.prog{fill:var(--prog-bg)}svg.dag rect.info{fill:var(--info-bg)}svg.dag rect.na{fill:var(--na-bg)}
+svg.dag .nid{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink)}
+svg.dag .nt{font-size:11.5px;fill:var(--ink2)}
+svg.dag tspan.k-action{fill:var(--bad)}svg.dag tspan.k-issue{fill:var(--warn)}
+svg.dag a:hover rect{stroke-width:2.4}
+/* Filter: one floating Filter button at the bottom right, opening a panel for the block in view. */
+.ffab{position:fixed;z-index:25;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+.ffab[aria-expanded="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+.fbadge{font-family:var(--mono);font-size:11.5px;line-height:1;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-ink);color:var(--accent)}
+.ffab[hidden],.fpanel[hidden],.fbadge[hidden]{display:none}
+.fpanel{position:fixed;z-index:26;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px) + 56px);width:min(380px,calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100vh - 120px - env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:13px}
+.fphead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fphead h3{margin:0;font-size:15px;line-height:1.3;outline:none;text-wrap:balance}
+.fphead h3:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* In-flow trigger per filtered block: off-screen for mouse users, shown when focused by keyboard. */
+.fblock{scroll-margin-top:56px}
+.fopen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fopen[hidden]{display:none}
+.fopen:focus-visible{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin:0 0 8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:4px 10px;cursor:pointer}
+.fclose{font:inherit;font-size:20px;line-height:1;flex:none;width:32px;height:32px;padding:0;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;cursor:pointer}
+.fctl{display:flex;flex-direction:column;gap:10px}
+.fsel{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink2);font-weight:600}
+.fsel select,.fsel input{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:4px 6px;min-width:0;flex:1;max-width:240px}
+.fsel select:focus-visible,.fsel input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fqmsg{font-family:var(--mono);font-size:12px;color:var(--bad)}
+.fqmsg:empty{display:none}
+.fsys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink2);font-weight:600}
+.fbtn{font:inherit;font-size:12.5px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:99px;padding:2px 10px;cursor:pointer}
+.fbtn[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.ffoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fcount{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.fbtns{display:flex;align-items:center;gap:6px}
+.freset,.fdl{font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:5px;padding:3px 10px;cursor:pointer}
+.card[hidden]{display:none}
+.card.done{opacity:.6;transition:opacity .15s}
+.card.done:hover,.card.done:focus-within,.card.done:target{opacity:1}
+.card.hit{outline:2px solid var(--accent);outline-offset:4px}
+/* Feedback: the ## Feedback checklist in a card body (read-only boxes), and the Feedback control that only pipi serve adds. */
+.card h2.feedback-head{font-size:12.5px;line-height:1.3;margin:0;padding:0;border:0;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);display:block}
+.card ul:has(>li>input[type=checkbox]){list-style:none;padding-left:0;margin:0}
+.card li>input[type=checkbox]{margin:0 6px 0 0;accent-color:var(--accent);vertical-align:middle}
+.fb{font-size:13px;display:grid;gap:6px}
+.fb>details>summary{display:block;width:fit-content;margin-left:auto;list-style:none;cursor:pointer;color:var(--ink2);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:2px 10px}
+.fb>details>summary::-webkit-details-marker{display:none}
+.fb>details[open]>summary{color:var(--ink);background:var(--panel2)}
+.fb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.fb .fb-tools button{font:inherit;font-size:12px;color:var(--ink2);background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:1px 7px;cursor:pointer;margin:0}
+.fb-tools input{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;min-width:16em}
+.fb-edit{color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:6px 8px;min-height:4.5em;margin-top:6px;overflow-wrap:anywhere;cursor:text}
+.fb-edit:empty:before{content:attr(data-placeholder);color:var(--ink3)}
+.fb-edit[contenteditable=false]{color:var(--ink2)}
+.fb-edit ul,.fb-edit ol{margin:2px 0 2px 1.4em;padding:0}
+.fb-edit a{color:var(--accent)}
+.fb button{display:block;font:inherit;font-size:12.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:3px 12px;cursor:pointer;margin:6px 0 0 auto}
+.fb button:disabled{opacity:.6;cursor:progress}
+.fb>details>summary:focus-visible,.fb-edit:focus-visible,.fb button:focus-visible,.fb-tools :is(button,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-msg{margin:0;text-align:right}
+.fb-msg:empty{display:none}
+.fb-err{color:var(--bad)}
+.fb-ok{color:var(--ink3)}
+.fb-held{color:var(--warn)}
+.card li.fb-new{animation:fb-in 1.2s ease-out}
+@keyframes fb-in{from{background:var(--panel2)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.card.done,details.tech>summary::before{transition:none}.card li.fb-new{animation:none}}
+svg.dag rect.n.k-action,svg.dag rect.n.k-issue{stroke-width:2}
+.tbl td .chip i{margin-right:4px}
+.tbl td .chip{display:inline;border-radius:6px;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root{--accent:#3949a6;--bg:#eceafe;--panel2:#eeedf8;--line:#e4e2f5;--line2:#d3d1e4;--ink3:#4f5e70;--nav:#e1dff2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#a5b4fc;--bg:#23182d;--panel2:#262229;--line:#35293f;--line2:#41344b;--ink3:#97a7bb;--nav:#251a2f}}:root[data-theme="dark"]{--accent:#a5b4fc;--bg:#23182d;--panel2:#262229;--line:#35293f;--line2:#41344b;--ink3:#97a7bb;--nav:#251a2f}body{border-top:8px solid var(--accent)}nav#nav{background:var(--nav)}.eyebrow,h2 .no,nav#nav .no{color:var(--accent)}nav#nav a:hover{box-shadow:inset 3px 0 0 var(--accent)}</style>
+</head>
+<body>
+<button type="button" id="navtoggle" aria-expanded="false" aria-controls="nav">Bagian</button>
+<div class="layout">
+<nav id="nav" aria-label="Bagian">
+<div class="brand">Dashboard Dirjen<br><small>rev 145</small></div>
+<a href="#s01"><span class="no">01</span><span class="lbl">Dependensi lintas</span><span class="bdg" title="3 item kerja terbuka" aria-label="3 item kerja terbuka">● 3</span></a>
+<a href="#s02"><span class="no">02</span><span class="lbl">Di luar bagian</span><span class="bdg" title="1 item kerja terbuka" aria-label="1 item kerja terbuka">● 1</span></a>
+<div class="legend"><b>Legenda</b><br><span class="bdg">● n</span> item kerja terbuka<br>Bagian tanpa badge bersifat informasi saja.</div>
+</nav>
+<main>
+<header class="hero"><div class="eyebrow">Fixture multi-sysfo</div><h1>Lintas</h1>
+<p class="sub">Tiket lintas sysfo untuk menguji band dan legenda pada diagram dependensi.</p></header>
+<section id="s01"><h2><span class="no">01</span> Dependensi lintas</h2>
+<figure class="dagfig"><div class="scroll"><svg class="dag" width="872" height="366" viewBox="0 0 872 366" role="img" aria-label="Dependensi lintas sysfo. Kotak putus-putus berada di luar bagian ini. 6 kartu: PBPH 1, SIHUTANKU 2, SIPUHH 2, SIPASHUT 1"><defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><rect class="band c-pbph" x="0" y="8" width="872" height="80" rx="8"/><text class="bandlab c-pbph" x="12" y="23">PBPH</text><rect class="band c-shk" x="0" y="98" width="872" height="80" rx="8"/><text class="bandlab c-shk" x="12" y="113">SIHUTANKU</text><rect class="band c-puhh" x="0" y="188" width="872" height="80" rx="8"/><text class="bandlab c-puhh" x="12" y="203">SIPUHH</text><rect class="band c-pashut" x="0" y="278" width="872" height="80" rx="8"/><text class="bandlab c-pashut" x="12" y="293">SIPASHUT</text><path class="e" d="M408 239C436 239 436 59 462 59" marker-end="url(#dag-arrow)"/><path class="e" d="M180 329C322 329 322 59 462 59" marker-end="url(#dag-arrow)"/><path class="e done" d="M180 149C208 149 208 239 234 239" marker-end="url(#dag-arrow)"/><path class="e" d="M180 239C208 239 208 239 234 239" marker-end="url(#dag-arrow)"/><path class="e" d="M636 59C664 59 664 149 690 149" marker-end="url(#dag-arrow)"/><a href="#w-pashut-tsinkron"><title>PASHUT-TSINKRON · Tabel rekap SIPASHUT di luar bagian ini · agent (mesin)</title><rect class="n prog c-pashut ghost" x="8" y="306" width="172" height="46" rx="7"/><text class="nid" x="18" y="324">▶ PASHUT-TSINKRON</text><text class="nt" x="18" y="342">⚙︎ agent · Dikerjakan</text></a><a href="#w-pbph-t90"><title>PBPH-T90 · Gabungkan gerbang PBPH dengan tiga sysfo · agent (mesin)</title><rect class="n wait c-pbph" x="464" y="36" width="172" height="46" rx="7"/><text class="nid" x="474" y="54">◷ PBPH-T90</text><text class="nt" x="474" y="72">⚙︎ agent · Menunggu</text></a><a href="#w-puhh-a90"><title>PUHH-A90 · Konfirmasi jadwal sinkronisasi produksi</title><rect class="n warn c-puhh k-action" x="8" y="216" width="172" height="46" rx="23"/><text class="nid" x="24" y="234">! <tspan class="k-action">●</tspan> PUHH-A90</text><text class="nt" x="24" y="252">sysfo · Terbuka</text></a><a href="#w-puhh-t90"><title>PUHH-T90 · Sinkronkan produksi SIPUHH setelah muat ulang · agent (mesin)</title><rect class="n prog c-puhh" x="236" y="216" width="172" height="46" rx="7"/><text class="nid" x="246" y="234">▶ PUHH-T90</text><text class="nt" x="246" y="252">⚙︎ agent · Dikerjakan</text></a><a href="#w-shk-t90"><title>SHK-T90 · Muat ulang SIHUTANKU untuk gerbang lintas · agent (mesin)</title><rect class="n ok c-shk" x="8" y="126" width="172" height="46" rx="7"/><text class="nid" x="18" y="144">✓ SHK-T90</text><text class="nt" x="18" y="162">⚙︎ agent · Selesai</text></a><a href="#w-v2-t90"><title>V2-T90 · Tutup kartu lintas · agent (mesin)</title><rect class="n ok c-shk" x="692" y="126" width="172" height="46" rx="7"/><text class="nid" x="702" y="144">✓ V2-T90</text><text class="nt" x="702" y="162">⚙︎ agent · Selesai</text></a></svg></div><div class="dagkey"><div class="dkg"><p class="dkh c-pbph">PBPH</p><ul><li><a class="dk-id" href="#w-pbph-t90">PBPH-T90</a> <span class="chip wait"><i aria-hidden="true">◷</i>Menunggu</span> <span class="dk-t">Gabungkan gerbang PBPH dengan tiga sysfo</span></li></ul></div><div class="dkg"><p class="dkh c-shk">SIHUTANKU</p><ul><li><a class="dk-id" href="#w-shk-t90">SHK-T90</a> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span> <span class="dk-t">Muat ulang SIHUTANKU untuk gerbang lintas</span></li><li><a class="dk-id" href="#w-v2-t90">V2-T90</a> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span> <span class="dk-t">Tutup kartu lintas</span></li></ul></div><div class="dkg"><p class="dkh c-puhh">SIPUHH</p><ul><li><a class="dk-id" href="#w-puhh-a90">PUHH-A90</a> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span> <span class="dk-t">Konfirmasi jadwal sinkronisasi produksi</span></li><li><a class="dk-id" href="#w-puhh-t90">PUHH-T90</a> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span> <span class="dk-t">Sinkronkan produksi SIPUHH setelah muat ulang</span></li></ul></div><div class="dkg"><p class="dkh c-pashut">SIPASHUT</p><ul><li><a class="dk-id" href="#w-pashut-tsinkron">PASHUT-TSINKRON</a> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span> <span class="dk-t">Tabel rekap SIPASHUT di luar bagian ini</span></li></ul></div></div><figcaption>Dependensi lintas sysfo. Kotak putus-putus berada di luar bagian ini.</figcaption></figure>
+<div class="cards">
+<article class="card" id="w-puhh-a90" data-f-owner="|sysfo|" data-f-src="|-|" data-f-status="|warn|" data-f-system="|puhh|" data-f-type="|action|"><div class="chead"><span class="cid">PUHH-A90</span> <span class="chip todo">Aksi</span> <span class="sys c-puhh">SIPUHH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">Konfirmasi jadwal sinkronisasi produksi</h4>
+<div class="who"><span class="own">sysfo</span></div>
+</article>
+</div>
+<div class="cards">
+<article class="card" id="w-pbph-t90" data-f-owner="|agent|BI|" data-f-src="|-|" data-f-status="|wait|" data-f-system="|pbph|" data-f-type="|task|"><div class="chead"><span class="cid">PBPH-T90</span> <span class="chip todo">Tugas</span> <span class="sys c-pbph">PBPH</span> <span class="chip wait"><i aria-hidden="true">◷</i>Menunggu</span></div>
+<h4 class="head">Gabungkan gerbang PBPH dengan tiga sysfo</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span><span class="own">BI</span></div>
+</article>
+<article class="card" id="w-puhh-t90" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|prog|" data-f-system="|puhh|" data-f-type="|task|"><div class="chead"><span class="cid">PUHH-T90</span> <span class="chip todo">Tugas</span> <span class="sys c-puhh">SIPUHH</span> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span></div>
+<h4 class="head">Sinkronkan produksi SIPUHH setelah muat ulang</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+<article class="card done" id="w-shk-t90" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|ok|" data-f-system="|shk|" data-f-type="|task|"><div class="chead"><span class="cid">SHK-T90</span> <span class="chip todo">Tugas</span> <span class="sys c-shk">SIHUTANKU</span> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span></div>
+<h4 class="head">Muat ulang SIHUTANKU untuk gerbang lintas</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+<article class="card done" id="w-v2-t90" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|ok|" data-f-system="|shk|" data-f-type="|task|"><div class="chead"><span class="cid">V2-T90</span> <span class="chip todo">Tugas</span> <span class="sys c-shk">SIHUTANKU</span> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span></div>
+<h4 class="head">Tutup kartu lintas</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+</div>
+</section>
+<section id="s02"><h2><span class="no">02</span> Di luar bagian</h2>
+<p>Tiket di bagian ini hanya menjadi dependensi.</p>
+<div class="cards">
+<article class="card" id="w-pashut-tsinkron" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|prog|" data-f-system="|pashut|" data-f-type="|task|"><div class="chead"><span class="cid">PASHUT-TSINKRON</span> <span class="chip todo">Tugas</span> <span class="sys c-pashut">SIPASHUT</span> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span></div>
+<h4 class="head">Tabel rekap SIPASHUT di luar bagian ini</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+</div>
+</section>
+</main>
+</div>
+<button type="button" id="ffab" class="ffab" aria-expanded="false" hidden>Filter<span class="fbadge" hidden></span></button>
+<script>(function(){
+var t=document.getElementById("navtoggle"),n=document.getElementById("nav");
+if(t&&n)t.addEventListener("click",function(){t.setAttribute("aria-expanded",n.classList.toggle("open"))});
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
+var c=b.parentNode.querySelector("code");if(!c||!navigator.clipboard)return;
+navigator.clipboard.writeText(c.textContent).then(function(){var l=b.textContent;b.textContent="✓";setTimeout(function(){b.textContent=l},1200)})})});
+// slug turns a filter value into a file-name part: accents folded, then lowercase a-z0-9 joined by "-".
+function slug(v){return v.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+// part names a filter dimension: "all" when nothing is selected, "none" for a selected value with no name (tanpa owner).
+function part(vs){if(!vs||!vs.length)return "all";return vs.map(function(v){return slug(v)||"none"}).join("-")}
+function pad(n){return (n<10?"0":"")+n}
+// The export converts the rendered card back to Markdown.
+var BLOCK=/^(P|DIV|UL|OL|PRE|TABLE|BLOCKQUOTE|H[1-6]|DETAILS|FIGURE|FIGCAPTION|SECTION|DL|DD|DT)$/;
+function hashes(n){return new Array(n+1).join("#")}
+function ownText(n){var s="";n.childNodes.forEach(function(c){if(c.nodeType===3)s+=c.nodeValue});return s.replace(/\s+/g," ").trim()}
+// wrap puts a emphasis marker around s, outside any surrounding space.
+function wrap(m,s){var t=s.trim();if(!t)return s;return s.match(/^\s*/)[0]+m+t+m+s.match(/\s*$/)[0]}
+function inl(n){var s="";n.childNodes.forEach(function(c){s+=inlNode(c)});return s}
+function inlNode(c){
+if(c.nodeType===3)return c.nodeValue.replace(/\s+/g," ");
+if(c.nodeType!==1)return "";
+var t=c.tagName,k=c.getAttribute("class")||"";
+if(t==="BR")return "  \n";
+if(t==="STRONG"||t==="B")return wrap("**",inl(c));
+if(t==="EM"||(t==="I"&&!c.hasAttribute("aria-hidden")))return wrap("*",inl(c));
+if(t==="CODE")return "`"+c.textContent+"`";
+// [[ID]] renders as a link with a status chip; the chip's symbol is not part of the reference.
+if(t==="A"&&/(^|\s)ref(\s|$)/.test(k))return "[["+ownText(c)+"]]";
+if(t==="A")return "["+inl(c)+"]("+c.getAttribute("href")+")";
+// A status chip is `*symbol*Label`, the source form of a table status cell.
+if(t==="SPAN"&&/(^|\s)chip(\s|$)/.test(k)){var i=c.querySelector("i");return i?"*"+i.textContent+"*"+ownText(c):ownText(c)}
+return inl(c);
+}
+// blocks converts the children of n: runs of inline nodes become one paragraph; the card's own
+// header parts and the details summary (a UI label) are left out.
+function blocks(n){var out=[],run="";
+function flush(){var s=run.trim();if(s)out.push(s);run=""}
+n.childNodes.forEach(function(c){
+if(c.nodeType===1&&(c.tagName==="SUMMARY"||c.matches(".chead,.head,.who,.fb")))return;
+if(c.nodeType===1&&BLOCK.test(c.tagName)){flush();var b=block(c);if(b)out.push(b);return}
+run+=inlNode(c)});
+flush();return out.join("\n\n")}
+function hasBlock(el){return Array.from(el.children).some(function(c){return BLOCK.test(c.tagName)})}
+function block(el){var t=el.tagName;
+// Body headings go one level below the card title (###), so the item nests under its ## ID.
+if(/^H[1-6]$/.test(t))return hashes(Math.min(Number(t.charAt(1))+1,6))+" "+inl(el).trim();
+if(t==="P")return inl(el).trim();
+if(t==="UL"||t==="OL")return listMd(el);
+if(t==="BLOCKQUOTE")return blocks(el).split("\n").map(function(l){return l?"> "+l:">"}).join("\n");
+if(t==="PRE")return fence(el,"");
+if(t==="TABLE")return table(el);
+if(t==="DL"){var kv=[],key="";Array.from(el.children).forEach(function(c){if(c.tagName==="DT")key=inl(c).trim();else if(c.tagName==="DD")kv.push("- **"+key+":** "+inl(c).trim())});return kv.join("\n")}
+if(t==="DETAILS"){
+// A ```details block renders as a summary and a code block; its source fence is kept.
+var pre=el.querySelector("pre");
+if(pre)return fence(pre,"details");
+// A table's fold keeps its caption in the summary; other folds keep no summary text.
+if(el.classList.contains("tblfold")){var sm=el.querySelector("summary");return [sm?inl(sm).trim():"",blocks(el)].filter(Boolean).join("\n\n")}
+return blocks(el)}
+// An option is one line: title, what happens, risk and the recommended mark, separated by spaces.
+if(el.classList.contains("opt"))return Array.from(el.childNodes).map(function(c){return inlNode(c).trim()}).filter(Boolean).join(" ");
+// A callout keeps its kind and title as `> [!kind] Title`, its body quoted below.
+if(el.classList.contains("callout")){
+var kind=Array.from(el.classList).filter(function(k){return k!=="callout"})[0]||"note",cl=el.cloneNode(true),tt=cl.querySelector(":scope > b");
+var title=tt?inl(tt).trim():"";if(tt)tt.remove();
+var body=blocks(cl),lines=["> [!"+kind+"] "+title];
+if(body)lines.push(">",body.split("\n").map(function(l){return l?"> "+l:">"}).join("\n"));
+return lines.join("\n")}
+if(hasBlock(el))return blocks(el);
+return inl(el).trim();
+}
+function listMd(el){var ord=el.tagName==="OL",n=0;
+return Array.from(el.children).filter(function(c){return c.tagName==="LI"}).map(function(li){n++;
+var m=ord?n+". ":"- ",ind=new Array(m.length+1).join(" "),cb=li.querySelector(":scope>input[type=checkbox]"),body=(cb?(cb.checked?"[x] ":"[ ] "):"")+blocks(li);
+return body.split("\n").map(function(l,i){return i===0?m+l:(l?ind+l:"")}).join("\n")}).join("\n")}
+// fence writes a code block; prefix is "details" for a ```details block, the language follows it.
+function fence(pre,prefix){var code=pre.querySelector("code"),txt=(code||pre).textContent.replace(/\n$/,""),m=code&&code.className.match(/language-(\S+)/);
+var info=prefix+(m?(prefix?" ":"")+m[1]:""),f=txt.indexOf("```")>=0?"````":"```";
+return f+info+"\n"+txt+"\n"+f}
+function table(t){var rows=Array.from(t.querySelectorAll("tr")).map(function(tr){return Array.from(tr.children).map(function(c){return inl(c).replace(/\s+/g," ").trim().replace(/\|/g,"\\|")})});
+if(!rows.length)return "";
+var w=Math.max.apply(null,rows.map(function(r){return r.length}));
+rows=rows.map(function(r){while(r.length<w)r.push("");return r});
+var row=function(r){return "| "+r.join(" | ")+" |"};
+return [row(rows[0]),row(rows[0].map(function(){return "---"}))].concat(rows.slice(1).map(row)).join("\n")}
+// item is one card as a Markdown item: IDs and metadata from the card's labels and data-f-* values,
+// then the title and body.
+function item(c){
+var id=c.querySelector(".cid").textContent.trim(),eid=c.querySelector(".eid"),ext="-",upd="-";
+if(eid){var p=eid.textContent.split(" · ");ext=p[0];upd=p.slice(1).join(" · ")||"-"}
+var chips=c.querySelectorAll(".chead > .chip"),chip=chips[chips.length-1],kind=c.id.charAt(0)==="d"?"decision":(c.getAttribute("data-f-type")||"").split("|").filter(Boolean)[0]||"work",sys=c.querySelector(".sys"),owners=(c.getAttribute("data-f-owner")||"").split("|").filter(Boolean),head=c.querySelector(".head");
+var body=blocks(c);
+return "## "+id+"\n\n- **External ID:** "+ext+"\n- **Internal ID:** "+id+"\n- **Kind:** "+kind+
+"\n- **Status:** "+(chip?ownText(chip):"-")+"\n- **System:** "+(sys?sys.textContent.trim():"-")+"\n- **Owner:** "+(owners.length?owners.join(", "):"-")+
+"\n- **Update:** "+upd+"\n\n### "+(head?inl(head).trim():"")+(body?"\n\n"+body:"")}
+function save(text,name){var u=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"})),a=document.createElement("a");
+a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
+// cardByID is the card whose ID is k, ignoring case.
+function cardByID(k){k=k.toUpperCase();return Array.prototype.find.call(document.querySelectorAll("article.card"),function(c){return c.querySelector(".cid").textContent.trim().toUpperCase()===k})||null}
+// jump shows the card named in the search box (a leading # is optional). A card hidden by its block's filter gets that
+// filter cleared first; then the card is scrolled to and flashed. A key with no card says so in the message line.
+function jump(inp,msg){var k=inp.value.replace(/^\s*#/,"").trim();msg.textContent="";if(!k)return;
+var c=cardByID(k);if(!c){msg.textContent=inp.getAttribute("data-nf")+": #"+k;return}
+if(c.hidden)F.forEach(function(f){if(f.blk.contains(c))f.clear()});
+c.scrollIntoView({block:"center",behavior:"instant"});c.classList.add("hit");setTimeout(function(){c.classList.remove("hit")},1500)}
+var fab=document.getElementById("ffab"),badge=fab&&fab.querySelector(".fbadge"),F=[],cur=-1,open=false,busy=false;
+document.querySelectorAll(".fblock").forEach(function(blk,i){
+var panel=blk.querySelector(".fpanel"),opener=blk.querySelector(".fopen"),list=blk.querySelector(".cards"),sels=panel.querySelectorAll("select"),btns=panel.querySelectorAll("button.fbtn"),out=panel.querySelector(".fcount"),reset=panel.querySelector(".freset"),dl=panel.querySelector(".fdl"),close_=panel.querySelector(".fclose");
+var cards=list.querySelectorAll(".card");
+panel.id="fpanel-"+i;
+opener.hidden=false;
+// picked maps a dimension to its chosen values: a card matches a dimension if it has any of them (OR),
+// and all picked dimensions (AND).
+function picked(){var m={};function add(k,v){(m[k]=m[k]||[]).push(v)}
+sels.forEach(function(s){if(s.value)add(s.getAttribute("data-f"),s.value)});
+btns.forEach(function(b){if(b.getAttribute("aria-pressed")==="true")add(b.getAttribute("data-f"),b.getAttribute("data-v"))});
+return m}
+// exportFile is the block's cards that pass the filter as Markdown, named {project}-{assignee}-export-YYYYMMDD.md:
+// project is the system filter, assignee the owner filter.
+function exportFile(){var m=picked(),d=new Date(),iso=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),items=[];
+cards.forEach(function(c){if(!c.hidden)items.push(item(c))});
+var fl=Object.keys(m).map(function(k){return k+"="+m[k].join(",")}).join(", ");
+var text="# "+panel.querySelector("h3").textContent+"\n\nExported "+iso+" · "+items.length+" items\nFilter: "+(fl||"none")+"\n\n"+items.join("\n\n")+"\n";
+return {text:text,name:part(m.system)+"-"+part(m.owner)+"-export-"+iso.replace(/-/g,"")+".md"}}
+// apply(user): user is true for a change made in the panel; then a block that the change
+// shrank out of the viewport is scrolled back to its start (instantly, so place() sees it there),
+// and place() keeps this block for that call.
+function apply(user){var m=picked(),keys=Object.keys(m),n=0;
+cards.forEach(function(c){var ok=keys.every(function(k){var a=c.getAttribute("data-f-"+k)||"";return m[k].some(function(v){return a.indexOf("|"+v+"|")>=0})});c.hidden=!ok;if(ok)n++});
+var on=keys.length>0;
+out.textContent=on?n+" "+out.getAttribute("data-of")+" "+cards.length:"";reset.hidden=!on;
+if(user){var r=blk.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)blk.scrollIntoView({block:"start",behavior:"instant"})}
+place(user?i:-1)}
+sels.forEach(function(s){s.addEventListener("change",function(){apply(true)})});
+btns.forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");apply(true)})});
+function clearAll(){sels.forEach(function(s){s.value=""});btns.forEach(function(b){b.setAttribute("aria-pressed","false")})}
+reset.addEventListener("click",function(){clearAll();apply(true)});
+var q=panel.querySelector(".fq"),qm=panel.querySelector(".fqmsg");
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();jump(q,qm)}});
+dl.addEventListener("click",function(){var f=exportFile();save(f.text,f.name)});
+close_.addEventListener("click",function(){close(back())});
+opener.addEventListener("click",function(){blk.scrollIntoView({block:"start",behavior:"instant"});openPanel(i)});
+// Tab or Shift+Tab out of the panel closes it; the browser has already moved focus.
+panel.addEventListener("focusout",function(e){var t=e.relatedTarget;if(open&&!busy&&t&&!panel.contains(t)&&!fab.contains(t)&&!(t.closest&&t.closest(".fopen")))close(null)});
+F.push({blk:blk,panel:panel,opener:opener,heading:panel.querySelector("h3"),apply:apply,clear:function(){clearAll();apply(false)},
+first:function(){return panel.querySelector("select,button.fbtn")||close_},
+active:function(){return [].filter.call(sels,function(s){return s.value}).length+[].filter.call(btns,function(b){return b.getAttribute("aria-pressed")==="true"}).length}});
+});
+// The block in view is the one with the most of its height inside the viewport. A block whose
+// cards are all filtered out has no height, so it counts when its top edge is in view. While the
+// panel is open it keeps its block as long as that block is still in view.
+function inView(f){var r=f.blk.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+function pick(){if(open&&cur>=0&&inView(F[cur]))return cur;
+var best=-1,bh=-1;F.forEach(function(f,i){if(!inView(f))return;var r=f.blk.getBoundingClientRect();
+var h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(h>bh){bh=h;best=i}});return best}
+// place shows the button only while a filtered block is in view and points the panel and the
+// badge at that block. An open panel follows the block in view; focus moves with it.
+// pin, when given, is the block to keep (a change or an explicit open made it the block of interest).
+function place(pin){var i=pin>=0?pin:pick();
+if(i<0){var to=null,lost=open&&cur>=0&&F[cur].panel.contains(document.activeElement);
+// Focus was in the panel: return it to the block's trigger if that is on screen, else drop it
+// (a trigger far off screen would make the next Tab jump back to it).
+if(lost){var o=F[cur].opener.getBoundingClientRect();if(o.bottom>0&&o.top<innerHeight)to=F[cur].opener;else document.activeElement.blur()}
+cur=-1;fab.hidden=true;close(to);return}
+fab.hidden=false;
+if(i!==cur){var moved=open&&cur>=0&&F[cur].panel.contains(document.activeElement);
+busy=true;cur=i;F.forEach(function(f,j){f.panel.hidden=!(open&&j===i)});
+fab.setAttribute("aria-controls",F[i].panel.id);
+if(moved)F[i].heading.focus({preventScroll:true});busy=false}
+var n=F[i].active();badge.textContent=n;badge.hidden=!n}
+function back(){return fab.hidden?F[cur].opener:fab}
+// openPanel focuses the panel before placing it, and place(i) keeps block i while it is open.
+function openPanel(i){if(i===undefined)i=cur;if(i<0)return;busy=true;cur=i;open=true;F.forEach(function(f,j){f.panel.hidden=j!==i});busy=false;
+fab.setAttribute("aria-expanded","true");F[i].first().focus({preventScroll:true});place(i)}
+// close sets open first, so focus leaving the hidden panel does not re-enter here.
+function close(to){if(!open)return;open=false;F.forEach(function(f){f.panel.hidden=true});fab.setAttribute("aria-expanded","false");if(to)to.focus({preventScroll:true})}
+if(fab&&F.length){
+// Filters restored by the browser (form state on reload or back) are applied once the page is up.
+F.forEach(function(f){f.apply(false)});
+addEventListener("pageshow",function(){F.forEach(function(f){f.apply(false)})});
+fab.addEventListener("click",function(){if(open)close(fab);else openPanel()});
+document.addEventListener("click",function(e){if(!open)return;var t=e.target;if(F[cur].panel.contains(t)||fab.contains(t)||(t.closest&&t.closest(".fopen")))return;close(null)});
+document.addEventListener("keydown",function(e){if(open&&e.key==="Escape")close(back())});
+var queued=false;
+function queue(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;place()})}}
+addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue)}
+})();
+</script>
+</body>
+</html>

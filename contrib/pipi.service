@@ -1,0 +1,12 @@
+[Unit]
+Description=pipi serve (~/.pipi workspace)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/pipi serve %h/.pipi --port 8099
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

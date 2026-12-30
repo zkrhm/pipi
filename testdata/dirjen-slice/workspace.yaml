@@ -1,0 +1,5 @@
+sites:
+  dirjen: {path: ./dirjen, url: https://dashboard.example/dirjen}
+refs:
+  mr: https://git.example/data-platform/-/merge_requests/{id}
+  w:  {page: dirjen/index, anchor: "widget-{id}"}

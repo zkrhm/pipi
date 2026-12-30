@@ -1,0 +1,246 @@
+// The pipi write API: read and update the Markdown records of a workspace
+// from another machine. `pipi rpc` serves it; `pipi serve` stays read-only.
+syntax = "proto3";
+
+package pipi.v1;
+
+option go_package = "github.com/zkrhm/pipi/internal/gen/pipi/v1;pipiv1";
+
+// Diagnostic mirrors internal/diag.D, one problem found by `pipi check`.
+message Diagnostic {
+  string code = 1;
+  string level = 2; // "error" or "warning"
+  string file = 3;  // relative to the workspace root
+  int32 line = 4;
+  string card = 5;
+  string field = 6;
+  string value = 7;
+  repeated string allowed = 8;
+  string message = 9;
+  string hint = 10;
+  string text = 11; // the one-line form `pipi check` prints
+}
+
+// Entry is a theme key and its label.
+message Entry {
+  string key = 1;
+  string label = 2;
+}
+
+// Theme is the vocabulary a card must draw from, so a caller can pick valid
+// values without guessing.
+message Theme {
+  string name = 1;
+  repeated Entry statuses = 2;
+  repeated Entry systems = 3;
+  repeated Entry types = 4;
+  repeated Entry fields = 5;
+  repeated string owners = 6;
+  repeated string closed = 7; // statuses that count as done
+  repeated string machines = 8; // owner keys that are machines; every other owner is human
+}
+
+message PageInfo {
+  string name = 1;
+  string title = 2;
+  string file = 3;
+  int32 cards = 4;
+  int32 open = 5;
+  repeated string sections = 6;
+}
+
+message SiteInfo {
+  string alias = 1;
+  string title = 2;
+  string theme_name = 3;
+  string lang = 4;
+  string dir = 5; // relative to the workspace root
+  repeated PageInfo pages = 6;
+  Theme theme = 7;
+}
+
+// CardMeta is the frontmatter of one card plus where it lives.
+message CardMeta {
+  string id = 1;
+  string site = 2;
+  string page = 3;
+  string file = 4;
+  string kind = 5; // "work" or "decision"
+  string type = 6;
+  string status = 7;
+  string system = 8;
+  repeated string owners = 9;
+  string section = 10;
+  string title = 11;
+  string parent = 12;
+  repeated string relates = 13;
+  repeated string depends_on = 14;
+  bool open = 15; // status is not one of the theme's closed statuses
+  string revision = 16;
+  repeated string machine_owners = 17; // the owners that are machines
+}
+
+// WriteResult reports what a mutation did. A write that would introduce new
+// `pipi check` errors is reverted and comes back ok=false.
+message WriteResult {
+  bool ok = 1;
+  string file = 2;
+  string revision = 3; // of the new content; empty after a delete or a refusal
+  repeated Diagnostic introduced = 4;  // the new errors that caused a refusal
+  repeated Diagnostic diagnostics = 5; // every diagnostic in the workspace now
+  bool reverted = 6;
+}
+
+message CheckRequest {
+  string site = 1; // empty checks the whole workspace
+}
+
+message CheckResponse {
+  repeated Diagnostic diagnostics = 1;
+  int32 errors = 2;
+  int32 warnings = 3;
+  string summary = 4;
+}
+
+message GetWorkspaceRequest {}
+
+message GetWorkspaceResponse {
+  string root = 1;
+  string name = 2;
+  repeated SiteInfo sites = 3;
+  int32 pages = 4;
+  int32 cards = 5;
+  int32 open = 6;
+}
+
+message ListCardsRequest {
+  string site = 1;
+  string page = 2;
+  string kind = 3;
+  repeated string type = 4;
+  repeated string status = 5;
+  repeated string system = 6;
+  repeated string owner = 7;
+  string id_prefix = 8;
+  bool open_only = 9;
+  int32 limit = 10; // 0 means no limit
+  string owner_kind = 11; // "human" or "machine": a card matches if any owner has that kind
+}
+
+message ListCardsResponse {
+  repeated CardMeta cards = 1;
+  int32 total = 2; // matches before limit
+}
+
+message GetCardRequest {
+  string id = 1;
+  string site = 2; // optional, disambiguates an id used in two sites
+}
+
+message GetCardResponse {
+  CardMeta meta = 1;
+  string content = 2;
+  string revision = 3;
+}
+
+message WriteCardRequest {
+  string id = 1;
+  string content = 2;  // the whole file, frontmatter included
+  string revision = 3; // required: the write fails unless the file still matches
+  bool force = 4;      // keep the write even when it introduces errors
+  string site = 5;     // optional, disambiguates an id used in two sites
+}
+
+// StringList distinguishes "leave alone" (unset) from "clear" (set, empty).
+message StringList {
+  repeated string values = 1;
+}
+
+// CardPatch sets frontmatter fields; unset fields are left alone.
+message CardPatch {
+  optional string kind = 1;
+  optional string type = 2;
+  optional string status = 3;
+  optional string system = 4;
+  optional string section = 5;
+  optional string parent = 6;
+  StringList owners = 7;
+  StringList relates = 8;
+  StringList depends_on = 9;
+  optional string title = 10; // the `### …` heading line
+}
+
+// BodyEdit changes the Markdown after the frontmatter.
+message BodyEdit {
+  oneof op {
+    string replace = 1;
+    string append = 2;
+  }
+}
+
+message PatchCardRequest {
+  string id = 1;
+  CardPatch set = 2;
+  BodyEdit body = 3;
+  string revision = 4;
+  bool force = 5;
+  string site = 6; // optional, disambiguates an id used in two sites
+}
+
+message CreateCardRequest {
+  string site = 1;
+  string page = 2;
+  string id = 3;
+  string content = 4;
+  bool overwrite = 5;
+  bool force = 6;
+  string revision = 7; // required to overwrite an existing file; not needed to create one
+}
+
+message DeleteCardRequest {
+  string id = 1;
+  string revision = 2; // required: the write fails unless the file still matches
+  bool force = 3;
+  string site = 4; // optional, disambiguates an id used in two sites
+}
+
+message GetPageRequest {
+  string site = 1;
+  string page = 2;
+}
+
+message GetPageResponse {
+  PageInfo info = 1;
+  string content = 2;
+  string revision = 3;
+}
+
+message WritePageRequest {
+  string site = 1;
+  string page = 2;
+  string content = 3;
+  string revision = 4; // required: the write fails unless the file still matches
+  bool force = 5;
+}
+
+message GetGuideRequest {}
+
+message GetGuideResponse {
+  string markdown = 1; // the card-writing guide
+}
+
+// PipiService is the whole remote surface. Reads never touch disk state;
+// every write is atomic and validated before it is kept.
+service PipiService {
+  rpc Check(CheckRequest) returns (CheckResponse) {}
+  rpc GetWorkspace(GetWorkspaceRequest) returns (GetWorkspaceResponse) {}
+  rpc ListCards(ListCardsRequest) returns (ListCardsResponse) {}
+  rpc GetCard(GetCardRequest) returns (GetCardResponse) {}
+  rpc WriteCard(WriteCardRequest) returns (WriteResult) {}
+  rpc PatchCard(PatchCardRequest) returns (WriteResult) {}
+  rpc CreateCard(CreateCardRequest) returns (WriteResult) {}
+  rpc DeleteCard(DeleteCardRequest) returns (WriteResult) {}
+  rpc GetPage(GetPageRequest) returns (GetPageResponse) {}
+  rpc WritePage(WritePageRequest) returns (WriteResult) {}
+  rpc GetGuide(GetGuideRequest) returns (GetGuideResponse) {}
+}

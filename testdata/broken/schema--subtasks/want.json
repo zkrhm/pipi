@@ -1,0 +1,78 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 14,
+      "card": "PBPH-T80",
+      "field": "[0].task",
+      "message": "missing required field \"[0].task\""
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 17,
+      "card": "PBPH-T80",
+      "field": "[0].extra",
+      "value": "extra",
+      "allowed": [
+        "id",
+        "task",
+        "agent",
+        "status",
+        "result",
+        "detail"
+      ],
+      "message": "unknown field \"[0].extra\""
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 21,
+      "card": "PBPH-T80",
+      "message": "document must be a list"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 26,
+      "card": "PBPH-T80",
+      "field": "task",
+      "message": "sub-task has no task",
+      "hint": "a row is one line of work: give it a task"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 29,
+      "card": "PBPH-T80",
+      "field": "subtasks",
+      "message": "subtasks block has no rows"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 36,
+      "card": "PBPH-T80",
+      "field": "result",
+      "message": "result is one line",
+      "hint": "result is one line; put the rest in detail"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 41,
+      "card": "PBPH-T80",
+      "field": "subtasks",
+      "message": "subtasks block has no rows"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Workspace-level theme: only finance sees it.
+statuses:
+  ok: {symbol: "✓", label: Selesai}
+systems: {pbph: PBPH}
+types: {task: Tugas}
+owners: [PM]
+fields: {problem: Masalahnya, impact: Dampaknya, ask: Yang diminta}
+closed: [ok]

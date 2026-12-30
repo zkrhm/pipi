@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 22,
+      "card": "PBPH-A43",
+      "field": "lanes",
+      "message": "flow has both steps and lanes",
+      "hint": "steps is one chain, lanes is several rows: use one"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 27,
+      "card": "PBPH-A43",
+      "field": "flow",
+      "message": "flow block needs steps or lanes",
+      "hint": "steps: for one chain; lanes: for several rows, each with name and steps"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 32,
+      "card": "PBPH-A43",
+      "field": "steps",
+      "message": "flow has no steps"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 37,
+      "card": "PBPH-A43",
+      "field": "edge",
+      "value": "98 %",
+      "message": "edge on the first step: no arrow comes into it",
+      "hint": "edge labels the arrow into a step; move it to the step after, or remove it"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 43,
+      "card": "PBPH-A43",
+      "field": "steps[0].title",
+      "message": "missing required field \"steps[0].title\""
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 49,
+      "card": "PBPH-A43",
+      "field": "title",
+      "message": "step has no title",
+      "hint": "a step is a box: give it a title, or use text for a second line"
+    }
+  ]
+}

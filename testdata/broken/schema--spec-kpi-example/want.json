@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A47.md",
+      "line": 21,
+      "card": "PBPH-A47",
+      "message": "invalid YAML: did not find expected '-' indicator",
+      "hint": "a YAML list cannot be followed by caption:; put the list under tiles: and caption: next to it"
+    }
+  ]
+}

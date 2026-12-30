@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "broken_ref",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-D3.md",
+      "line": 8,
+      "card": "PBPH-D3",
+      "field": "relates",
+      "value": "PBPH-A99",
+      "message": "relates \"PBPH-A99\" is not a work item in project dirjen"
+    },
+    {
+      "code": "broken_ref",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-D3.md",
+      "line": 8,
+      "card": "PBPH-D3",
+      "field": "relates",
+      "value": "PBPH-D1",
+      "message": "relates \"PBPH-D1\" is not a work item in project dirjen"
+    }
+  ]
+}

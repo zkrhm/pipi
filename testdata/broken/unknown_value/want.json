@@ -1,0 +1,59 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 5,
+      "card": "PBPH-A43",
+      "field": "system",
+      "value": "PBPH",
+      "allowed": [
+        "pbph",
+        "shk",
+        "puhh",
+        "pashut"
+      ],
+      "message": "unknown system \"PBPH\"",
+      "hint": "PBPH is system: pbph"
+    },
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 6,
+      "card": "PBPH-A43",
+      "field": "status",
+      "value": "Terbuka",
+      "allowed": [
+        "bad",
+        "warn",
+        "wait",
+        "prog",
+        "ok",
+        "na"
+      ],
+      "message": "unknown status \"Terbuka\"",
+      "hint": "\"Terbuka\" cards use status: warn"
+    },
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 7,
+      "card": "PBPH-A43",
+      "field": "owners",
+      "value": "devops",
+      "allowed": [
+        "BI",
+        "PM",
+        "sysfo",
+        "DevOps",
+        "agent"
+      ],
+      "message": "unknown owner \"devops\"",
+      "hint": "owner names are case-sensitive: use DevOps"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "missing_file",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 19,
+      "card": "PBPH-A43",
+      "field": "image",
+      "value": "img/pbph-a43-missing.png",
+      "message": "image \"img/pbph-a43-missing.png\" is not a picture in items/img",
+      "hint": "put the file in items/img/ as png, jpg, webp, gif or svg, and link it as img/<name>"
+    }
+  ]
+}

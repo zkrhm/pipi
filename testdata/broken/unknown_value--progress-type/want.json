@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/lintas/page.md",
+      "line": 17,
+      "field": "type",
+      "value": "fancy",
+      "allowed": [
+        "action",
+        "issue",
+        "ticket",
+        "task",
+        "subtask",
+        "bug"
+      ],
+      "message": "unknown type \"fancy\""
+    }
+  ]
+}

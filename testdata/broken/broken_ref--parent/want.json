@@ -1,0 +1,25 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "broken_ref",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T84.md",
+      "line": 9,
+      "card": "PBPH-T84",
+      "field": "parent",
+      "value": "PBPH-T99",
+      "message": "parent \"PBPH-T99\" is not a work item in project dirjen"
+    },
+    {
+      "code": "broken_ref",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T85.md",
+      "line": 9,
+      "card": "PBPH-T85",
+      "field": "parent",
+      "value": "PBPH-D1",
+      "message": "parent \"PBPH-D1\" is not a work item in project dirjen"
+    }
+  ]
+}

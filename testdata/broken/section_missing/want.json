@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "section_missing",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 8,
+      "card": "PBPH-A43",
+      "field": "section",
+      "value": "s99",
+      "allowed": [
+        "s01",
+        "s02",
+        "s03",
+        "s05a"
+      ],
+      "message": "section \"s99\" is not a heading on page dirjen/pbph/page.md"
+    }
+  ]
+}

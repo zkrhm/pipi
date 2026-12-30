@@ -1,0 +1,8 @@
+title: Dashboard Dirjen
+theme: phl
+lang: id
+palette: magenta
+pages: [pbph, lintas]
+id_prefixes:
+  card: [PBPH-A, PBPH-I, PBPH-T]
+rev: 145

@@ -1,0 +1,35 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A85.md",
+      "line": 9,
+      "card": "PBPH-A85",
+      "field": "relates",
+      "message": "only a decision has relates",
+      "hint": "relates links a decision to the work items it concerns"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-D2.md",
+      "line": 4,
+      "card": "PBPH-D2",
+      "field": "type",
+      "message": "a decision has no type",
+      "hint": "type is for work items; remove it, or make this kind: work"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-D2.md",
+      "line": 9,
+      "card": "PBPH-D2",
+      "field": "parent",
+      "message": "a decision has no parent",
+      "hint": "parent is for work items; a decision names the work it concerns in relates"
+    }
+  ]
+}

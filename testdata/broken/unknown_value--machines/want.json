@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "themes/phl.yaml",
+      "line": 12,
+      "field": "machines",
+      "value": "agnet",
+      "allowed": [
+        "BI",
+        "PM",
+        "sysfo",
+        "DevOps",
+        "agent"
+      ],
+      "message": "unknown machine owner \"agnet\"",
+      "hint": "did you mean \"agent\"?"
+    }
+  ]
+}

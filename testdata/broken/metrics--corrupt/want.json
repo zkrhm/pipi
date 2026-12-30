@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "metrics",
+      "level": "warning",
+      "file": "dirjen/metrics.jsonl",
+      "message": "line 2: unexpected end of JSON input",
+      "hint": "fix the line named above, or move the file aside"
+    }
+  ]
+}

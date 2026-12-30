@@ -1,0 +1,13 @@
+# Regenerate with: buf generate   (the generated Go is committed, so a plain
+# `go build` never needs protoc)
+version: v2
+clean: true
+managed:
+  enabled: false
+plugins:
+  - local: protoc-gen-go
+    out: internal/gen
+    opt: paths=source_relative
+  - local: protoc-gen-connect-go
+    out: internal/gen
+    opt: paths=source_relative

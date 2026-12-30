@@ -1,0 +1,48 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_block",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 19,
+      "card": "PBPH-A43",
+      "field": "block",
+      "value": "mermaid",
+      "allowed": [
+        "bars",
+        "d2",
+        "details",
+        "diff",
+        "flow",
+        "kpi",
+        "options",
+        "subtasks",
+        "table"
+      ],
+      "message": "unknown block \"mermaid\""
+    },
+    {
+      "code": "unknown_block",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 23,
+      "card": "PBPH-A43",
+      "field": "block",
+      "value": "matrix",
+      "allowed": [
+        "bars",
+        "d2",
+        "details",
+        "diff",
+        "flow",
+        "kpi",
+        "options",
+        "subtasks",
+        "table"
+      ],
+      "message": "unknown block \"matrix\"",
+      "hint": "\"matrix\" is in the spec but not implemented in this build yet"
+    }
+  ]
+}

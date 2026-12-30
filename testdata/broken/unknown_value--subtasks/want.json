@@ -1,0 +1,60 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 14,
+      "card": "PBPH-T80",
+      "field": "agent",
+      "value": "sysfo-x",
+      "allowed": [
+        "BI",
+        "PM",
+        "sysfo",
+        "DevOps",
+        "agent"
+      ],
+      "message": "unknown agent \"sysfo-x\"",
+      "hint": "did you mean \"sysfo\"?"
+    },
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 14,
+      "card": "PBPH-T80",
+      "field": "status",
+      "value": "selesai",
+      "allowed": [
+        "bad",
+        "warn",
+        "wait",
+        "prog",
+        "ok",
+        "na"
+      ],
+      "message": "unknown status \"selesai\"",
+      "hint": "\"Selesai\" sub-tasks use status: ok"
+    },
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-T80.md",
+      "line": 15,
+      "card": "PBPH-T80",
+      "field": "agent",
+      "value": "Agent",
+      "allowed": [
+        "BI",
+        "PM",
+        "sysfo",
+        "DevOps",
+        "agent"
+      ],
+      "message": "unknown agent \"Agent\"",
+      "hint": "did you mean \"agent\"?"
+    }
+  ]
+}

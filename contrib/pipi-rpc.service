@@ -1,0 +1,15 @@
+[Unit]
+Description=pipi rpc (~/.pipi workspace, write API on the tailnet)
+# The default bind is this machine's Tailscale address, so tailscaled has to be
+# up first. If it is not, the bind fails and Restart=on-failure retries.
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/pipi rpc %h/.pipi --port 8090
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

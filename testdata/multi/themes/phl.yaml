@@ -1,0 +1,9 @@
+# Shared theme: any workspace under this root may use it.
+statuses:
+  warn: {symbol: "!", label: Terbuka}
+  ok:   {symbol: "✓", label: Selesai}
+systems: {pbph: PBPH}
+types: {task: Tugas}
+owners: [PM, agent]
+fields: {problem: Masalahnya, impact: Dampaknya, ask: Yang diminta}
+closed: [ok]

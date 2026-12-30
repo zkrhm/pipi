@@ -1,0 +1,14 @@
+# Declaration order of statuses is the card sort order: open work first.
+statuses:
+  bad:  {symbol: "✕", label: Terblokir}
+  warn: {symbol: "!", label: Terbuka}
+  wait: {symbol: "◷", label: Menunggu}
+  prog: {symbol: "▶", label: Dikerjakan}
+  ok:   {symbol: "✓", label: Selesai}
+  na:   {symbol: "—", label: Tidak berlaku}
+systems: {pbph: PBPH, shk: SIHUTANKU, puhh: SIPUHH, pashut: SIPASHUT}
+types: {action: Aksi, issue: Isu, ticket: Tiket, task: Tugas, subtask: Subtugas, bug: Bug}
+owners: [BI, PM, sysfo, DevOps, agent]
+machines: [agent, agent]
+fields: {problem: Masalahnya, impact: Dampaknya, ask: Yang diminta}
+closed: [ok, na]

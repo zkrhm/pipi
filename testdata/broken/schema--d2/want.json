@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 19,
+      "card": "PBPH-A43",
+      "field": "d2",
+      "message": "d2 block is empty",
+      "hint": "write the diagram in d2, e.g. a -> b: label"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 24,
+      "card": "PBPH-A43",
+      "field": "d2",
+      "message": "d2: maps must be terminated with }"
+    }
+  ]
+}

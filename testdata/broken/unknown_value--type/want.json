@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A86.md",
+      "line": 4,
+      "card": "PBPH-A86",
+      "field": "type",
+      "value": "Aksi",
+      "allowed": [
+        "action",
+        "issue",
+        "ticket",
+        "task",
+        "subtask",
+        "bug"
+      ],
+      "message": "unknown type \"Aksi\"",
+      "hint": "Aksi is type: action"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 22,
+      "card": "PBPH-A43",
+      "field": "rows[0].values",
+      "message": "row \"Jan\" has 1 values for 2 series"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 23,
+      "card": "PBPH-A43",
+      "field": "rows[1].value",
+      "message": "row \"Mei\" has value; with series every row needs values"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 26,
+      "card": "PBPH-A43",
+      "field": "series",
+      "message": "row \"Jan\" has values but the block has no series"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 31,
+      "card": "PBPH-A43",
+      "field": "layout",
+      "message": "layout needs series"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 39,
+      "card": "PBPH-A43",
+      "field": "layout",
+      "value": "sideways",
+      "allowed": [
+        "stacked",
+        "grouped"
+      ],
+      "message": "layout: \"sideways\" is not allowed"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 47,
+      "card": "PBPH-A43",
+      "field": "rows[0].values",
+      "message": "row \"Jan\": stacked segments cannot be negative, got -2"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 53,
+      "card": "PBPH-A43",
+      "field": "rows[0].highlight",
+      "message": "row \"Jan\": highlight applies to single-value rows only"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 60,
+      "card": "PBPH-A43",
+      "field": "rows[0].text",
+      "message": "row \"Jan\": text is not shown on grouped rows; each series shows its own value"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 65,
+      "card": "PBPH-A43",
+      "field": "rows[0].value",
+      "message": "missing required field \"rows[0].value\""
+    }
+  ]
+}

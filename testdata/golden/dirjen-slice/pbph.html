@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBPH · Dashboard Dirjen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>/* Dirjen look: sticky numbered nav + one reading column. Colors are keyed by
+   theme names (status keys, c-<system>), never written by agents. */
+:root{
+ --bg:#f3f5f8;--panel:#ffffff;--panel2:#eaeef4;--ink:#14202e;--ink2:#44566b;--ink3:#6b7b8e;--line:#d5dce6;--line2:#b4c0cf;
+ --accent:#1f4fbf;--accent-ink:#ffffff;
+ --ok:#1b7a43;--ok-bg:#e1f3e8;--warn:#9a5d00;--warn-bg:#fbefd5;--bad:#b3261e;--bad-bg:#fbe3e0;--wait:#5b4bb5;--wait-bg:#ebe8fa;--info:#2d6a9f;--info-bg:#e1eef9;--na:#6b7b8e;--na-bg:#e9edf2;--prog:#1f4fbf;--prog-bg:#e1e9fb;
+ --l-puhh:#2a6fbb;--l-puhh-bg:#dfeaf8;--l-pashut:#13806f;--l-pashut-bg:#dcf1ec;--l-pbph:#7449b5;--l-pbph-bg:#ebe3f7;--l-shk:#b0602a;--l-shk-bg:#f8e8dc;
+ --hl-k:#7449b5;--hl-s:#1b7a43;--hl-n:#9a5d00;--hl-c:#6b7b8e;--hl-f:#1f4fbf;--hl-t:#13806f;--hl-v:#b0602a;
+ --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0f161f;--panel:#16202c;--panel2:#1d2a39;--ink:#e6edf5;--ink2:#a9b8c9;--ink3:#8394a8;--line:#2a3a4d;--line2:#3d5068;
+ --accent:#7ba3ff;--accent-ink:#0b1220;
+ --ok:#5fcf8b;--ok-bg:#173826;--warn:#f0b254;--warn-bg:#3a2c12;--bad:#ff8a80;--bad-bg:#40191a;--wait:#b5a8ff;--wait-bg:#272248;--info:#7fbaf0;--info-bg:#152c42;--na:#8394a8;--na-bg:#212e3d;--prog:#7ba3ff;--prog-bg:#182a52;
+ --l-puhh:#6fa9ec;--l-puhh-bg:#172c45;--l-pashut:#4cc4b0;--l-pashut-bg:#12332e;--l-pbph:#b394ee;--l-pbph-bg:#2a2045;--l-shk:#e89a62;--l-shk-bg:#402816;
+ --hl-k:#b394ee;--hl-s:#5fcf8b;--hl-n:#f0b254;--hl-c:#8394a8;--hl-f:#7ba3ff;--hl-t:#4cc4b0;--hl-v:#e89a62;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f161f;--panel:#16202c;--panel2:#1d2a39;--ink:#e6edf5;--ink2:#a9b8c9;--ink3:#8394a8;--line:#2a3a4d;--line2:#3d5068;
+ --accent:#7ba3ff;--accent-ink:#0b1220;
+ --ok:#5fcf8b;--ok-bg:#173826;--warn:#f0b254;--warn-bg:#3a2c12;--bad:#ff8a80;--bad-bg:#40191a;--wait:#b5a8ff;--wait-bg:#272248;--info:#7fbaf0;--info-bg:#152c42;--na:#8394a8;--na-bg:#212e3d;--prog:#7ba3ff;--prog-bg:#182a52;
+ --l-puhh:#6fa9ec;--l-puhh-bg:#172c45;--l-pashut:#4cc4b0;--l-pashut-bg:#12332e;--l-pbph:#b394ee;--l-pbph-bg:#2a2045;--l-shk:#e89a62;--l-shk-bg:#402816;
+ --hl-k:#b394ee;--hl-s:#5fcf8b;--hl-n:#f0b254;--hl-c:#8394a8;--hl-f:#7ba3ff;--hl-t:#4cc4b0;--hl-v:#e89a62;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--panel2);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+nav#nav{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:18px 12px 18px 16px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:2px}
+.brand{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:12px}
+.brand small{font-weight:400;color:var(--ink3);font-family:var(--mono);font-size:11px}
+nav#nav a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink2);text-decoration:none}
+nav#nav a:hover{background:var(--panel2)}
+nav#nav .no{font-family:var(--mono);font-size:11px;color:var(--ink3);min-width:1.6em}
+nav#nav .lbl{flex:1;min-width:0}
+main{padding:28px 16px 64px clamp(16px,3vw,40px);min-width:0;max-width:1180px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:.2em 0 .15em;text-wrap:balance}
+.sub{color:var(--ink2);margin:0;max-width:68ch}
+section{margin-top:44px}
+h2{font-size:22px;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;text-wrap:balance;border-bottom:1px solid var(--line);padding-bottom:8px}
+h2 .no{font-family:var(--mono);font-size:13px;color:var(--ink3);font-weight:600}
+h3{font-size:16px;margin:26px 0 8px}
+p{max-width:80ch}
+.callout{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:10px 14px;margin:14px 0}
+.callout p{margin:6px 0 0}
+.callout.notice{border-color:var(--info);background:var(--info-bg)}
+.callout.warn{border-color:var(--warn);background:var(--warn-bg)}
+.callout.act{border-color:var(--bad);background:var(--bad-bg)}
+.callout.act>b:first-child::before{content:"● ";color:var(--bad)}
+.chip{display:inline-flex;gap:5px;align-items:baseline;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;line-height:1.5}
+.chip i{font-style:normal;font-family:var(--mono)}
+.chip.ok{color:var(--ok);background:var(--ok-bg)}.chip.warn{color:var(--warn);background:var(--warn-bg)}.chip.bad{color:var(--bad);background:var(--bad-bg)}.chip.wait{color:var(--wait);background:var(--wait-bg)}.chip.na{color:var(--na);background:var(--na-bg)}.chip.prog{color:var(--prog);background:var(--prog-bg)}.chip.info{color:var(--info);background:var(--info-bg)}.chip.todo{color:var(--ink2);background:var(--panel2)}
+.ref{display:inline-flex;gap:3px;align-items:baseline;font-family:var(--mono);font-size:.86em;font-weight:600;text-decoration:none;border:1px solid currentColor;border-radius:99px;padding:0 6px;white-space:nowrap;color:var(--ink2)}
+.ref i{font-style:normal}
+.ref.ok{color:var(--ok);background:var(--ok-bg)}.ref.warn{color:var(--warn);background:var(--warn-bg)}.ref.bad{color:var(--bad);background:var(--bad-bg)}.ref.wait{color:var(--wait);background:var(--wait-bg)}.ref.na{color:var(--na);background:var(--na-bg)}.ref.prog{color:var(--prog);background:var(--prog-bg)}.ref.info{color:var(--info);background:var(--info-bg)}.ref.todo{background:var(--panel2)}
+.ref.none{font-weight:400;border-style:dashed}
+.pipi-banner{position:sticky;top:0;z-index:30;background:var(--bad-bg);color:var(--bad);border-bottom:2px solid var(--bad);padding:8px 16px;font-size:13px;max-height:40vh;overflow:auto}
+.pipi-banner ul{margin:4px 0 0;padding-left:18px}.pipi-banner code{background:none;color:var(--ink)}
+.pipi-crumbs{position:sticky;top:0;z-index:25;box-sizing:border-box;height:32px;font-size:13px;line-height:19px;padding:6px 16px;color:var(--ink3);background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:has(.pipi-crumbs){scroll-padding-top:48px}
+.pipi-crumbs~.layout nav#nav{top:32px;height:calc(100vh - 32px)}
+.pipi-crumbs a{color:var(--accent)}
+.sys{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:5px;white-space:nowrap;background:var(--na-bg);color:var(--na)}
+.sys.c-puhh{background:var(--l-puhh-bg);color:var(--l-puhh)}.sys.c-pashut{background:var(--l-pashut-bg);color:var(--l-pashut)}.sys.c-pbph{background:var(--l-pbph-bg);color:var(--l-pbph)}.sys.c-shk{background:var(--l-shk-bg);color:var(--l-shk)}
+.own{font-size:11.5px;border:1px solid var(--line2);border-radius:5px;padding:0 6px;white-space:nowrap;display:inline-block;margin:1px 2px 1px 0}
+.own.mach{border-style:dashed}.mk{font-style:normal}
+.eid{font-family:var(--mono);font-size:10.5px;color:var(--ink3);border:1px dashed var(--line2);border-radius:5px;padding:0 5px;white-space:nowrap}
+.eid.eid-new{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);font-weight:600}
+.eid.eid-upd{background:transparent;color:var(--accent);border:1px solid var(--accent);font-weight:600}
+.cards{display:flex;flex-direction:column;gap:16px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px;min-width:0}
+.card>p{margin:0;max-width:none}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cid{font-family:var(--mono);font-weight:600;font-size:13px}
+.head{margin:0;font-size:17px;line-height:1.35;text-wrap:balance;font-weight:600}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-top:6px}
+.rlab{font-size:12px;font-weight:600;color:var(--ink3)}
+.wlab{font-size:12px;color:var(--ink3);margin-right:2px}
+.wchip{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:5px;padding:0 7px;background:var(--panel2);color:var(--ink)}
+.fld{margin:0;font-size:14px;max-width:none}
+.fld.ask{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.cfig{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
+.figcap{font-size:12.5px;color:var(--ink2);margin:8px 0 0;max-width:none}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.bn{flex:1 1 220px;min-width:0;border-radius:8px;padding:12px 14px;border:1px solid var(--line);background:var(--panel)}
+.bn.accent{border-color:var(--accent)}
+.bn .num{font-size:28px;font-weight:700;line-height:1.1}
+.bn.accent .num{color:var(--accent)}
+.bn .lab{font-size:13px;margin-top:4px}
+.bn .sub{font-size:12px;color:var(--ink2);margin-top:2px}
+.optlab{font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opt{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;min-width:0}
+.opt b{font-size:13.5px}.opt span{color:var(--ink2);overflow-wrap:anywhere}
+.opt i.k{font-style:normal;font-weight:600;color:var(--ink)}
+.opt.rec{border-color:var(--accent);border-width:2px}
+.recbadge{font-style:normal;font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:0 6px;align-self:flex-start}
+details.tech{border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
+details.tech>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px}
+details.tech>summary::-webkit-details-marker{display:none}
+details.tech>summary::before{content:"";width:6px;height:6px;border:solid var(--ink3);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details.tech[open]>summary::before{transform:rotate(45deg)}
+details.tech>summary:hover{background:var(--panel2)}
+details.tech[open]>summary{margin:0;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+details.tech .lang,.dhead .lang{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line2);border-radius:4px;padding:0 5px}
+details.tech .codewrap{margin:0}
+.subs{display:flex;flex-direction:column;gap:6px;min-width:0}
+.subhead{font-size:12px;font-weight:600;color:var(--ink2)}
+.sublist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.subrow{border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+.subline{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px;min-width:0}
+.subid{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.subtask{flex:1 1 12em;min-width:0;overflow-wrap:anywhere}
+.subres{font-size:12.5px;color:var(--ink3);margin-top:3px;overflow-wrap:anywhere}
+.subrow details.subdet{margin-top:6px}
+details.subdet pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 12px}
+details.tech pre{margin:0;border:0;border-radius:0 0 8px 8px;background:var(--panel2);line-height:1.5}
+.diff{margin:14px 0;min-width:0}
+.diff figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.dbox{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.dhead{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:12px}
+.dstat{margin-left:auto;font-weight:600}.dadd{color:var(--ok)}.ddel{color:var(--bad)}
+.dscroll{overflow-x:auto}
+.dgrid{min-width:640px;font-family:var(--mono);font-size:12.5px;line-height:1.5}
+.dl{display:grid;grid-template-columns:5ch 2.5ch minmax(0,1fr) 5ch 2.5ch minmax(0,1fr)}
+.dl>:nth-child(4){border-left:1px solid var(--line)}
+.dcols{border-bottom:1px solid var(--line);font-size:12px;font-weight:600}
+.dcols>span{grid-column:span 3;padding:5px 12px}.dcols>.dto{grid-column:4/span 3;border-left:1px solid var(--line)}
+.dfrom{color:var(--bad)}.dto{color:var(--ok)}
+.dn{padding-right:1ch;text-align:right;color:var(--ink3);user-select:none}
+.ds{text-align:center;user-select:none}
+.dc{padding-right:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dl>.del{background:var(--bad-bg)}.dl>.add{background:var(--ok-bg)}
+.dn.del,.ds.del{color:var(--bad)}.dn.add,.ds.add{color:var(--ok)}
+.dl>.gap{background:repeating-linear-gradient(135deg,var(--panel2) 0 4px,transparent 4px 8px)}
+.dc mark{color:inherit;border-radius:2px}
+.dc.del mark{background:color-mix(in srgb,var(--bad) 28%,transparent)}
+.dc.add mark{background:color-mix(in srgb,var(--ok) 28%,transparent)}
+.dfold>summary{list-style:none;cursor:pointer;padding:3px 12px;background:var(--info-bg);color:var(--info);font-family:var(--sans);font-size:12px;text-align:center}
+.dfold>summary::-webkit-details-marker{display:none}
+.dfold>summary:hover{text-decoration:underline}
+.dfold[open]>summary{display:none}
+.hl-k{color:var(--hl-k);font-weight:600}.hl-s{color:var(--hl-s)}.hl-n{color:var(--hl-n)}.hl-c{color:var(--hl-c);font-style:italic}.hl-f{color:var(--hl-f)}.hl-t{color:var(--hl-t)}.hl-v{color:var(--hl-v)}
+dl.kv{display:grid;grid-template-columns:minmax(120px,max-content) minmax(0,1fr);gap:6px 16px;margin:0;padding:10px 12px 12px;font-size:13px}
+dl.kv dt{color:var(--ink2);font-weight:600}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:560px){dl.kv{grid-template-columns:1fr;gap:2px}dl.kv dd{margin-bottom:6px}}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2)}
+details[open]>summary{margin-bottom:10px}
+.codewrap{position:relative;margin:8px 0}
+pre{margin:8px 0;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 78px 10px 12px;overflow-x:auto;font-family:var(--mono);font-size:12.5px}
+pre code{background:none;padding:0}
+.copy{position:absolute;top:6px;right:6px;font:inherit;font-size:11.5px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:5px;padding:2px 8px;cursor:pointer}
+#navtoggle{display:none;font:inherit;font-size:12.5px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer}
+@media (max-width:900px){
+ .layout{display:block}
+ #navtoggle{display:block;position:sticky;top:0;z-index:20;width:100%;padding:10px 16px;text-align:left;border-width:0 0 1px}
+ nav#nav{position:fixed;z-index:19;top:40px;left:0;right:0;height:auto;max-height:calc(100vh - 44px);display:none;border-right:0;border-bottom:1px solid var(--line2)}
+ nav#nav.open{display:flex}
+ .pipi-crumbs~#navtoggle{top:32px}
+ .pipi-crumbs~.layout nav#nav{top:72px;height:auto;max-height:calc(100vh - 76px)}
+ main{padding-left:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav#nav a.sub{padding-left:26px;font-size:13px}
+nav#nav a.sub .no{min-width:2.6em}
+.bdg{font-family:var(--mono);font-size:11px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);white-space:nowrap}
+.legend{margin-top:auto;padding-top:14px;font-size:12px;color:var(--ink3);line-height:1.9}
+.scroll{overflow-x:auto;max-width:100%}
+.tblfig,.bars,.dagfig,.progfig{margin:14px 0}
+.progfig{max-width:760px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ptot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ppct{font-size:30px;font-weight:700;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.pnum{font-size:14px;color:var(--ink2)}.pnum b{color:var(--warn)}
+.pbar{display:flex;height:12px;background:var(--panel2);border-radius:4px;overflow:hidden;gap:1px}
+.pbar.big{height:18px}
+.pseg{display:block;height:100%;background:var(--line2)}
+.pseg.ok{background:var(--ok)}.pseg.na{background:var(--na)}.pseg.prog{background:var(--prog)}.pseg.info{background:var(--info)}.pseg.wait{background:var(--wait)}.pseg.warn{background:var(--warn)}.pseg.bad{background:var(--bad)}.pseg.todo{background:var(--line2)}
+.pkey{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.prows{display:grid;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(90px,24%) 1fr minmax(112px,auto);gap:10px;align-items:center;font-size:13px}
+.plab{color:var(--ink2)}
+.pval{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap;text-align:right}.pval b{color:var(--warn);font-weight:600}
+.progfig figcaption{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+@media (max-width:560px){.prow{grid-template-columns:1fr auto;row-gap:4px}.prow .pbar{grid-column:1/-1;grid-row:2}}
+.tblfig figcaption,.bars figcaption,.dagfig figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.dagkey{display:grid;gap:10px;margin-top:12px;font-size:13px}
+.dkh{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink3);margin:0 0 4px}
+.dkh.c-puhh{color:var(--l-puhh)}.dkh.c-pashut{color:var(--l-pashut)}.dkh.c-pbph{color:var(--l-pbph)}.dkh.c-shk{color:var(--l-shk)}
+.dkg ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.dkg li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;min-width:0}
+.dk-id{font-family:var(--mono);font-weight:600;font-size:12px;white-space:nowrap}
+.dk-n{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.dk-t{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;color:var(--ink2)}
+.tblfold{margin:14px 0}.tblfold summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.tbl{border-collapse:collapse;width:100%;background:var(--panel);font-size:13px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--panel2);font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2)}
+/* One column set per figure: rows are subgrids, so every row's value column lines up. */
+.bars{display:grid;grid-template-columns:minmax(90px,32%) 1fr auto;gap:6px 10px;max-width:760px}
+.brow{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:13px}
+.blab{color:var(--ink2)}
+.btrack{height:14px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bfill{display:block;height:100%;background:var(--line2);border-radius:4px}
+/* Series colours come from the highlight palette, which has light and dark values; ser0..ser5 in order. */
+.ser0{background:var(--hl-f)}.ser1{background:var(--hl-s)}.ser2{background:var(--hl-n)}.ser3{background:var(--hl-k)}.ser4{background:var(--hl-v)}.ser5{background:var(--hl-t)}
+.bfill.stk{display:flex;background:none}
+.seg{display:block;height:100%}
+.bgrp{grid-column:2/-1;display:grid;grid-template-columns:subgrid;row-gap:4px;min-width:0}
+.bsub{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+.bsub .btrack{height:9px}
+.bkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 4px;padding:0;list-style:none;font-size:12.5px;color:var(--ink2)}
+.bkey .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars>.bkey,.bars>figcaption{grid-column:1/-1}
+.brow.hi .bfill{background:var(--accent)}.brow.hi .blab{color:var(--ink);font-weight:600}
+.bval{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+.d2fig{margin:14px 0}
+.d2fig>div{overflow-x:auto}
+.d2fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+/* Pictures in a row: each keeps its own vertical scroll, the row scrolls sideways. */
+.pics{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.pic{flex:0 0 min(340px,85%);margin:0;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start}
+.pic-box{max-height:70vh;overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.pic-box img{margin:0;border:0;border-radius:0;width:100%}
+.pic figcaption{font-size:13px;line-height:1.45;color:var(--ink2)}
+.pics:focus-visible,.pic-box:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.d2fig figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.d2fig .d2-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .d2fig .d2-light{display:none}:root:not([data-theme="light"]) .d2fig .d2-dark{display:block}}
+:root[data-theme="dark"] .d2fig .d2-light{display:none}
+:root[data-theme="dark"] .d2fig .d2-dark{display:block}
+.flow{margin:14px 0}
+.flow figcaption{font-size:12.5px;color:var(--ink3);margin:6px 0}
+.flow-lane+.flow-lane{margin-top:14px}
+.flow-name{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.flow-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;list-style:none;margin:0;padding:0}
+.flow-step{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.flow-step:not(:first-child)::before{content:"→";color:var(--ink3);font-size:16px;line-height:1}
+.flow-edge{font-family:var(--mono);font-size:11.5px;color:var(--ink2);overflow-wrap:anywhere}
+.flow-box{display:flex;flex-direction:column;gap:2px;flex-shrink:0;min-width:0;max-width:260px;padding:8px 10px;border:1px solid var(--s,var(--line2));border-radius:8px;background:var(--panel);font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.flow-box.unk{border-style:dashed;background:var(--bg);color:var(--ink3)}
+.flow-box.ok{--s:var(--ok)}.flow-box.warn{--s:var(--warn)}.flow-box.bad{--s:var(--bad)}.flow-box.wait{--s:var(--wait)}.flow-box.na{--s:var(--na)}.flow-box.prog{--s:var(--prog)}.flow-box.info{--s:var(--info)}.flow-box.todo{--s:var(--ink2)}
+.flow-title{display:flex;gap:4px;align-items:baseline}
+.flow-title i{flex:none;font-style:normal;font-family:var(--mono);color:var(--s,var(--ink2))}
+.flow-text{font-size:12.5px;color:var(--ink2)}
+@media (max-width:560px){
+ .flow-row{flex-direction:column;align-items:stretch;gap:0}
+ .flow-step{flex-direction:column;align-items:stretch;gap:2px}
+ .flow-step:not(:first-child)::before{content:"↓";text-align:center}
+ .flow-edge{text-align:center}
+ .flow-box{max-width:none}
+}
+svg.dag{display:block;font-family:var(--sans)}
+svg.dag .e{fill:none;stroke:var(--line2);stroke-width:1.4}
+svg.dag .e.done{stroke-dasharray:4 3}
+svg.dag marker path{fill:var(--line2)}
+svg.dag rect.n{fill:var(--panel);stroke:var(--na);stroke-width:1.4}
+svg.dag rect.n.c-puhh{stroke:var(--l-puhh)}svg.dag rect.n.c-pashut{stroke:var(--l-pashut)}svg.dag rect.n.c-pbph{stroke:var(--l-pbph)}svg.dag rect.n.c-shk{stroke:var(--l-shk)}
+svg.dag rect.band{fill:var(--panel2);fill-opacity:.5;stroke:var(--line);stroke-width:1}
+svg.dag .bandlab{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;fill:var(--ink3)}
+svg.dag .bandlab.c-puhh{fill:var(--l-puhh)}svg.dag .bandlab.c-pashut{fill:var(--l-pashut)}svg.dag .bandlab.c-pbph{fill:var(--l-pbph)}svg.dag .bandlab.c-shk{fill:var(--l-shk)}
+svg.dag rect.n.ghost{stroke-dasharray:4 3;fill:var(--bg)}
+svg.dag rect.ok{fill:var(--ok-bg)}svg.dag rect.warn{fill:var(--warn-bg)}svg.dag rect.bad{fill:var(--bad-bg)}svg.dag rect.wait{fill:var(--wait-bg)}svg.dag rect.prog{fill:var(--prog-bg)}svg.dag rect.info{fill:var(--info-bg)}svg.dag rect.na{fill:var(--na-bg)}
+svg.dag .nid{font-family:var(--mono);font-size:11.5px;font-weight:600;fill:var(--ink)}
+svg.dag .nt{font-size:11.5px;fill:var(--ink2)}
+svg.dag tspan.k-action{fill:var(--bad)}svg.dag tspan.k-issue{fill:var(--warn)}
+svg.dag a:hover rect{stroke-width:2.4}
+/* Filter: one floating Filter button at the bottom right, opening a panel for the block in view. */
+.ffab{position:fixed;z-index:25;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;color:var(--accent-ink);background:var(--accent);border:1px solid var(--accent);border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+.ffab[aria-expanded="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+.fbadge{font-family:var(--mono);font-size:11.5px;line-height:1;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-ink);color:var(--accent)}
+.ffab[hidden],.fpanel[hidden],.fbadge[hidden]{display:none}
+.fpanel{position:fixed;z-index:26;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px) + 56px);width:min(380px,calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100vh - 120px - env(safe-area-inset-bottom,0px));overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:13px}
+.fphead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fphead h3{margin:0;font-size:15px;line-height:1.3;outline:none;text-wrap:balance}
+.fphead h3:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* In-flow trigger per filtered block: off-screen for mouse users, shown when focused by keyboard. */
+.fblock{scroll-margin-top:56px}
+.fopen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fopen[hidden]{display:none}
+.fopen:focus-visible{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin:0 0 8px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:4px 10px;cursor:pointer}
+.fclose{font:inherit;font-size:20px;line-height:1;flex:none;width:32px;height:32px;padding:0;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;cursor:pointer}
+.fctl{display:flex;flex-direction:column;gap:10px}
+.fsel{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink2);font-weight:600}
+.fsel select,.fsel input{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:4px 6px;min-width:0;flex:1;max-width:240px}
+.fsel select:focus-visible,.fsel input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fqmsg{font-family:var(--mono);font-size:12px;color:var(--bad)}
+.fqmsg:empty{display:none}
+.fsys{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink2);font-weight:600}
+.fbtn{font:inherit;font-size:12.5px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:99px;padding:2px 10px;cursor:pointer}
+.fbtn[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.ffoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fcount{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.fbtns{display:flex;align-items:center;gap:6px}
+.freset,.fdl{font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:5px;padding:3px 10px;cursor:pointer}
+.card[hidden]{display:none}
+.card.done{opacity:.6;transition:opacity .15s}
+.card.done:hover,.card.done:focus-within,.card.done:target{opacity:1}
+.card.hit{outline:2px solid var(--accent);outline-offset:4px}
+/* Feedback: the ## Feedback checklist in a card body (read-only boxes), and the Feedback control that only pipi serve adds. */
+.card h2.feedback-head{font-size:12.5px;line-height:1.3;margin:0;padding:0;border:0;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);display:block}
+.card ul:has(>li>input[type=checkbox]){list-style:none;padding-left:0;margin:0}
+.card li>input[type=checkbox]{margin:0 6px 0 0;accent-color:var(--accent);vertical-align:middle}
+.fb{font-size:13px;display:grid;gap:6px}
+.fb>details>summary{display:block;width:fit-content;margin-left:auto;list-style:none;cursor:pointer;color:var(--ink2);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:2px 10px}
+.fb>details>summary::-webkit-details-marker{display:none}
+.fb>details[open]>summary{color:var(--ink);background:var(--panel2)}
+.fb-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.fb .fb-tools button{font:inherit;font-size:12px;color:var(--ink2);background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:1px 7px;cursor:pointer;margin:0}
+.fb-tools input{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;min-width:16em}
+.fb-edit{color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:6px 8px;min-height:4.5em;margin-top:6px;overflow-wrap:anywhere;cursor:text}
+.fb-edit:empty:before{content:attr(data-placeholder);color:var(--ink3)}
+.fb-edit[contenteditable=false]{color:var(--ink2)}
+.fb-edit ul,.fb-edit ol{margin:2px 0 2px 1.4em;padding:0}
+.fb-edit a{color:var(--accent)}
+.fb button{display:block;font:inherit;font-size:12.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:3px 12px;cursor:pointer;margin:6px 0 0 auto}
+.fb button:disabled{opacity:.6;cursor:progress}
+.fb>details>summary:focus-visible,.fb-edit:focus-visible,.fb button:focus-visible,.fb-tools :is(button,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb-msg{margin:0;text-align:right}
+.fb-msg:empty{display:none}
+.fb-err{color:var(--bad)}
+.fb-ok{color:var(--ink3)}
+.fb-held{color:var(--warn)}
+.card li.fb-new{animation:fb-in 1.2s ease-out}
+@keyframes fb-in{from{background:var(--panel2)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.card.done,details.tech>summary::before{transition:none}.card li.fb-new{animation:none}}
+svg.dag rect.n.k-action,svg.dag rect.n.k-issue{stroke-width:2}
+.tbl td .chip i{margin-right:4px}
+.tbl td .chip{display:inline;border-radius:6px;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root{--accent:#3949a6;--bg:#eceafe;--panel2:#eeedf8;--line:#e4e2f5;--line2:#d3d1e4;--ink3:#4f5e70;--nav:#e1dff2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#a5b4fc;--bg:#23182d;--panel2:#262229;--line:#35293f;--line2:#41344b;--ink3:#97a7bb;--nav:#251a2f}}:root[data-theme="dark"]{--accent:#a5b4fc;--bg:#23182d;--panel2:#262229;--line:#35293f;--line2:#41344b;--ink3:#97a7bb;--nav:#251a2f}body{border-top:8px solid var(--accent)}nav#nav{background:var(--nav)}.eyebrow,h2 .no,nav#nav .no{color:var(--accent)}nav#nav a:hover{box-shadow:inset 3px 0 0 var(--accent)}</style>
+</head>
+<body>
+<button type="button" id="navtoggle" aria-expanded="false" aria-controls="nav">Bagian</button>
+<div class="layout">
+<nav id="nav" aria-label="Bagian">
+<div class="brand">Dashboard Dirjen<br><small>status 2026-10-26 · rev 145</small></div>
+<a href="#s01"><span class="no">01</span><span class="lbl">Konteks dan posisi terkini</span></a>
+<a href="#s02"><span class="no">02</span><span class="lbl">Keputusan</span></a>
+<a href="#s03"><span class="no">03</span><span class="lbl">Item kerja</span><span class="bdg" title="10 item kerja terbuka" aria-label="10 item kerja terbuka">● 10</span></a>
+<a class="sub" href="#s05a"><span class="no">03.1</span><span class="lbl">Rekonsiliasi status izin</span></a>
+<div class="legend"><b>Legenda</b><br><span class="bdg">● n</span> item kerja terbuka<br>Bagian tanpa badge bersifat informasi saja.</div>
+</nav>
+<main>
+<header class="hero"><div class="eyebrow">Superset a1b2c3d4 · dev id 7</div><h1>PBPH</h1>
+<p class="sub">Status implementasi PBPH per 2026-10-26.</p></header>
+<section id="s01"><h2><span class="no">01</span> Konteks dan posisi terkini</h2>
+<div class="callout notice" role="note"><b>Change freeze di data-platform</b> 2026-10-23 00:00 sampai 06:00 WIB, untuk epic rename-layer. Hanya
+informasi, bukan action item.</div>
+<p>Batch dan speed layer PBPH sudah <em>verified</em>; speed terbukti dengan event
+sintetis. Tersisa di sisi kami hanya <code>PBPH-I73</code>.</p>
+</section>
+<section id="s02"><h2><span class="no">02</span> Keputusan</h2>
+<div class="cards">
+<article class="card" id="d-pbph-d1" data-f-owner="|PM|" data-f-src="|-|" data-f-status="|prog|" data-f-system="|pbph|" data-f-type="|-|"><div class="chead"><span class="cid">PBPH-D1</span> <span class="sys c-pbph">PBPH</span> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span></div>
+<h4 class="head">Peta Interaktif masuk scope fase 1; data layanan SLA belum diputuskan.</h4>
+<p class="fld"><b>Masalahnya.</b> Dua permintaan BI menunggu keputusan scope: Peta Interaktif dan data layanan.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">PM</span> Peta Interaktif masuk scope, dengan keputusan 2026-10-28. Data layanan menunggu PM.</div>
+<div class="rel"><span class="rlab">Terkait</span><a class="ref warn" href="#w-pbph-a56"><i aria-hidden="true">!</i>PBPH-A56</a><a class="ref ok" href="#w-pbph-a57"><i aria-hidden="true">✓</i>PBPH-A57</a></div>
+</article>
+</div>
+</section>
+<section id="s03"><h2><span class="no">03</span> Item kerja</h2>
+<figure class="progfig"><div class="ptot"><span class="ppct">28%</span><span class="pnum">4 / 14 selesai · <b>10 terbuka</b></span></div><div class="pbar big" role="img" aria-label="4 / 14 selesai"><span class="pseg ok" style="width:28.57%" title="Selesai: 4"></span><span class="pseg prog" style="width:14.29%" title="Dikerjakan: 2"></span><span class="pseg wait" style="width:7.14%" title="Menunggu: 1"></span><span class="pseg warn" style="width:50.00%" title="Terbuka: 7"></span></div><p class="pkey"><span class="chip ok">✓ Selesai 4</span> <span class="chip prog">▶ Dikerjakan 2</span> <span class="chip wait">◷ Menunggu 1</span> <span class="chip warn">! Terbuka 7</span> </p><div class="prows"><div class="prow"><span class="plab">Aksi</span><span class="pbar"><span class="pseg ok" style="width:28.57%" title="Selesai: 2"></span><span class="pseg prog" style="width:14.29%" title="Dikerjakan: 1"></span><span class="pseg warn" style="width:57.14%" title="Terbuka: 4"></span></span><span class="pval">2/7 · <b>5 terbuka</b></span></div><div class="prow"><span class="plab">Isu</span><span class="pbar"><span class="pseg warn" style="width:100.00%" title="Terbuka: 2"></span></span><span class="pval">0/2 · <b>2 terbuka</b></span></div><div class="prow"><span class="plab">Tugas</span><span class="pbar"><span class="pseg ok" style="width:50.00%" title="Selesai: 2"></span><span class="pseg prog" style="width:25.00%" title="Dikerjakan: 1"></span><span class="pseg warn" style="width:25.00%" title="Terbuka: 1"></span></span><span class="pval">2/4 · <b>2 terbuka</b></span></div><div class="prow"><span class="plab">Subtugas</span><span class="pbar"><span class="pseg wait" style="width:100.00%" title="Menunggu: 1"></span></span><span class="pval">0/1 · <b>1 terbuka</b></span></div></div><figcaption>Item kerja per jenis.</figcaption></figure>
+<div class="fblock">
+<button type="button" class="fopen" hidden>Filter</button>
+<div class="fpanel" role="dialog" aria-label="Filter" hidden><div class="fphead"><h3 tabindex="-1">Item kerja · Item kerja</h3><button type="button" class="fclose" aria-label="Tutup">×</button></div>
+<div class="fctl"><div class="fsearch"><label class="fsel"><span>Cari ID</span><input type="search" class="fq" autocomplete="off" spellcheck="false" data-nf="Tidak ditemukan"></label><span class="fqmsg" role="status"></span></div><label class="fsel"><span>Jenis</span><select data-f="type"><option value="">Semua (13)</option><option value="action">Aksi (7)</option><option value="issue">Isu (2)</option><option value="task">Tugas (3)</option><option value="subtask">Subtugas (1)</option></select></label><label class="fsel"><span>Owner</span><select data-f="owner"><option value="">Semua (13)</option><option value="BI">BI (4)</option><option value="PM">PM (4)</option><option value="sysfo">sysfo (2)</option><option value="DevOps">DevOps (1)</option><option value="agent">⚙︎ agent · mesin (5)</option></select></label><label class="fsel"><span>Update</span><select data-f="src"><option value="">Semua (13)</option><option value="2026-10-26 updated">26 Okt 2026 · diperbarui (2)</option><option value="2026-10-26 new">26 Okt 2026 · baru (2)</option><option value="-">tanpa tanggal (9)</option></select></label><label class="fsel"><span>Status</span><select data-f="status"><option value="">Semua (13)</option><option value="warn">! Terbuka (7)</option><option value="wait">◷ Menunggu (1)</option><option value="prog">▶ Dikerjakan (2)</option><option value="ok">✓ Selesai (3)</option></select></label><div class="fsys" role="group" aria-label="Sysfo"><span>Sysfo</span><button type="button" class="fbtn" data-f="system" data-v="pbph" aria-pressed="false">PBPH (13)</button></div><div class="ffoot"><span class="fcount" aria-live="polite" data-of="dari"></span><span class="fbtns"><button type="button" class="fdl">Unduh .md</button><button type="button" class="freset" hidden>Reset</button></span></div></div>
+</div>
+<div class="cards">
+<article class="card" id="w-pbph-a44" data-f-owner="|BI|" data-f-src="|-|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A44</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">Satu perusahaan PBPH bisa berada di beberapa KPH, tetapi filter KPH butuh SATU KPH per perusahaan. Untuk 74 dari 329 perusahaan, KPH itu dipilih secara arbitrer.</h4>
+<p class="fld"><b>Masalahnya.</b> PT Contoh Rimba punya areal di KPH 0101KPHP dan 0102KPHP,
+tetapi dashboard menampilkan 0101KPHP saja, hanya karena kodenya lebih kecil.</p>
+<p class="fld"><b>Dampaknya.</b> Total jumlah perusahaan (329, 106) tidak berubah. Yang bisa bergeser
+adalah jumlah per KPH saat filter KPH dipakai.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">BI</span> Pilih aturan penentu KPH dominan.</div>
+<div class="optlab">Pilihan</div>
+<div class="opts"><div class="opt"><b>A) Kode KPH terkecil</b><span><i class="k">Apa yang terjadi:</i> Aturan sekarang tetap.</span><span><i class="k">Risiko:</i> Arbitrer untuk 74 perusahaan.</span></div><div class="opt rec"><b>B) Tampilkan semua KPH</b><span><i class="k">Apa yang terjadi:</i> Perusahaan muncul di setiap KPH-nya.</span><span><i class="k">Risiko:</i> Jumlah per KPH tidak lagi menjumlah ke total.</span><em class="recbadge">Rekomendasi</em></div></div>
+</article>
+<article class="card" id="w-pbph-a47" data-f-owner="|BI|PM|" data-f-src="|2026-10-26 updated|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A47</span> <span class="eid eid-upd">E-10 · diperbarui · 2026-10-26</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">BI dan PM perlu memilih definisi &quot;PBPH aktif&quot; dan mengarahkan ulang widget 901 dan 902.</h4>
+<p class="fld"><b>Masalahnya.</b> Tiga sumber memberi angka PBPH aktif berbeda: 367 (hitungan BI),
+340 (acuan lama di dokumen BI), dan 368 (data kami).</p>
+<p class="fld"><b>Dampaknya.</b> Selisih antar definisi sampai 28 unit (368 berbanding 340).</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">BI</span> <span class="own">PM</span> Tetapkan satu definisi &quot;PBPH aktif&quot; yang tertulis, lalu arahkan ulang widget. <span class="wlab">Widget:</span> <span class="wchip">901</span> <span class="wchip">902</span></div>
+<figure class="cfig"><div class="pair"><div class="bn accent"><div class="num">368</div><div class="lab">data kami</div></div><div class="bn"><div class="num">367</div><div class="lab">hitungan BI</div></div><div class="bn"><div class="num">340</div><div class="lab">acuan lama dokumen BI</div></div></div></figure>
+</article>
+<article class="card" id="w-pbph-a53" data-f-owner="|BI|PM|" data-f-src="|2026-10-26 updated|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A53</span> <span class="eid eid-upd">E-10 · diperbarui · 2026-10-26</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">BI dan PM perlu mengonfirmasi bahwa &quot;aktif&quot; berarti masa berlaku SK mencakup tanggal ukur, bukan sekadar status izin saat ini.</h4>
+<p class="fld"><b>Masalahnya.</b> Seri status per tanggal ukur di <code>status_snapshot</code> memakai
+aturan W05 BI: SK terakhir bukan penghentian dan
+<code>tgl_berlaku &lt;= tanggal ukur &lt;= tgl_berakhir</code>. Hari ini hasilnya sama dengan
+<code>status_kode = STATUS.1</code> (368), tetapi kedua aturan tidak identik.</p>
+<p class="fld"><b>Dampaknya.</b> Selisih hari ini 0. Aturan yang dipilih menentukan seri 2021 sampai
+2025 di widget 902 dan angka 368 di widget 901.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">BI</span> <span class="own">PM</span> Tetapkan secara tertulis aturan mana yang menjadi arti &quot;aktif&quot;. <span class="wlab">Widget:</span> <span class="wchip">901</span> <span class="wchip">902</span></div>
+<figure class="cfig"><div class="pair"><div class="bn accent"><div class="num">368</div><div class="lab">aktif menurut masa berlaku SK</div><div class="sub">status_snapshot, 2026-10-26</div></div><div class="bn"><div class="num">368</div><div class="lab">aktif menurut STATUS.1</div><div class="sub">definisi lama, sama hari ini</div></div></div><p class="figcap">Kedua aturan memberi 368 pada 2026-10-26; keduanya berbeda dalam cara menghitung, bukan dalam hasil hari ini.</p></figure>
+<div class="optlab">Pilihan</div>
+<div class="opts"><div class="opt rec"><b>A) Masa berlaku SK (dipakai sekarang)</b><span><i class="k">Apa yang terjadi:</i> Seri 357/354/378/375/342 tetap berlaku; 901 dan 902 membaca status_snapshot.</span><span><i class="k">Risiko:</i> Bila suatu SK berstatus STATUS.1 tetapi masa berlakunya lewat, SK itu tidak dihitung aktif.</span><em class="recbadge">Rekomendasi</em></div><div class="opt"><b>B) STATUS.1</b><span><i class="k">Apa yang terjadi:</i> 901 dan 902 mengikuti status izin saat ini.</span><span><i class="k">Risiko:</i> Seri historis yang sudah direproduksi harus dihitung ulang dengan aturan itu.</span></div></div>
+<details class="tech"><summary>Detail teknis <span class="lang">SQL</span></summary><div class="codewrap"><pre><code class="language-sql"><span class="hl-k">select</span> tanggal_ukur, countIf(is_aktif), countIf(is_aktif <span class="hl-k">and</span> is_pusat)
+<span class="hl-k">from</span> analytics.status_snapshot
+<span class="hl-k">group</span> <span class="hl-k">by</span> <span class="hl-n">1</span> <span class="hl-k">order</span> <span class="hl-k">by</span> <span class="hl-n">1</span>
+</code></pre><button type="button" class="copy">Salin</button></div></details>
+</article>
+<article class="card" id="w-pbph-a56" data-f-owner="|PM|" data-f-src="|2026-10-26 new|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A56</span> <span class="eid eid-new">E-06 · baru · 2026-10-26</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">PM perlu memutuskan apakah data layanan / SLA permohonan masuk scope, dan di fase mana.</h4>
+<p class="fld"><b>Masalahnya.</b> Tab Pemantauan Pelayanan belum bisa membaca CDC karena tabel yang
+di-serve hanya menyimpan status permohonan saat ini, tanpa riwayat.</p>
+<p class="fld"><b>Dampaknya.</b> Enam chart tetap memakai tabel buatan BI.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">PM</span> Putuskan masuk scope atau tidak, dan fasenya. BI adalah peminta. <span class="wlab">Widget:</span> <span class="wchip">905</span> <span class="wchip">906</span> <span class="wchip">907</span> <span class="wchip">908</span> <span class="wchip">909</span> <span class="wchip">910</span></div>
+<div class="rel"><span class="rlab">Terkait</span><a class="ref prog" href="#d-pbph-d1"><i aria-hidden="true">▶</i>PBPH-D1</a></div>
+</article>
+<article class="card" id="w-pbph-i71" data-f-owner="|sysfo|" data-f-src="|-|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|issue|"><div class="chead"><span class="cid">PBPH-I71</span> <span class="chip todo">Isu</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">Ada dua baris sampah di data hubungan SK dan KPH.</h4>
+<p class="fld"><b>Masalahnya.</b> Satu rujukan yatim dan satu bertanda <code>#REF!</code>.</p>
+<p class="fld"><b>Dampaknya.</b> Tidak ada angka yang terpengaruh; kedua baris dibuang saat digabung.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">sysfo</span> Boleh dibersihkan (opsional).</div>
+</article>
+<article class="card" id="w-pbph-i73" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|issue|"><div class="chead"><span class="cid">PBPH-I73</span> <span class="chip todo">Isu</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka (sebagian terverifikasi)</span></div>
+<h4 class="head">Enam pembaruan data PBPH gagal; perbaikannya sudah terpasang tetapi belum terbukti saat ada kegagalan sungguhan.</h4>
+<p class="fld"><b>Masalahnya.</b> Enam pembaruan terjadwal gagal karena benturan dengan sumber lain
+yang memuat data bersamaan.</p>
+<p class="fld"><b>Dampaknya.</b> Selama sekitar 1,5 jam dashboard PBPH terlambat.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span> Pantau sampai ada siklus dengan kegagalan sungguhan.</div>
+<div class="callout warn" role="note"><b>Belum terbukti</b> Perbaikan berjalan normal, tetapi belum ada kegagalan nyata untuk mengujinya.<div class="callout notice" role="note"><b>Catatan sesi</b> Callout di dalam callout tetap dikenali.</div></div>
+</article>
+<article class="card" id="w-pbph-t81" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|warn|" data-f-system="|pbph|" data-f-type="|task|"><div class="chead"><span class="cid">PBPH-T81</span> <span class="chip todo">Tugas</span> <span class="sys c-pbph">PBPH</span> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span></div>
+<h4 class="head">Repoint widget 901 dan 902</h4>
+<div class="rel"><span class="rlab">Turunan</span><a class="ref wait" href="#w-pbph-t83"><i aria-hidden="true">◷</i>PBPH-T83</a></div>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+<article class="card" id="w-pbph-t83" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|wait|" data-f-system="|pbph|" data-f-type="|subtask|"><div class="chead"><span class="cid">PBPH-T83</span> <span class="chip todo">Subtugas</span> <span class="sys c-pbph">PBPH</span> <span class="chip wait"><i aria-hidden="true">◷</i>Menunggu</span></div>
+<h4 class="head">Uji repoint widget 901 di Superset sebelum dataset 912 diganti.</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+<article class="card" id="w-pbph-a54" data-f-owner="|BI|" data-f-src="|-|" data-f-status="|prog|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A54</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip prog"><i aria-hidden="true">▶</i>Diterima BI, repoint berjalan</span></div>
+<h4 class="head">BI perlu mengarahkan ulang widget 901, 902, 903, dan 904 ke tiga tabel PBPH baru, lalu mematikan dua tabel buatan sendiri.</h4>
+<p class="fld"><b>Masalahnya.</b> Widget 902 menghitung setiap tahun dengan SK terbaru (dataset 912),
+sehingga lima titik pusat menyimpang dari titik sebenarnya.</p>
+<p class="fld"><b>Dampaknya.</b> Seri 902 salah 1, 10, 4, dan 6 perusahaan untuk 2022 sampai 2025.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">BI</span> Repoint empat widget dan matikan dua tabel buatan. <span class="wlab">Widget:</span> <span class="wchip">901</span> <span class="wchip">902</span> <span class="wchip">903</span> <span class="wchip">904</span></div>
+<p>Pemeriksaan Superset 2026-10-27: belum berpindah. Dataset 912 masih membaca
+<code>legacy.dim_izin</code>. Menggantikan bagian repoint dari <a class="ref warn" href="#w-pbph-a47"><i aria-hidden="true">!</i>PBPH-A47</a>
+(lihat <a href="#w-pbph-a53">definisi aktif</a>); fitur <span class="ref none">V2-F21</span> belum jadi kartu.</p>
+</article>
+<article class="card" id="w-pbph-t80" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|prog|" data-f-system="|pbph|" data-f-type="|task|"><div class="chead"><span class="cid">PBPH-T80</span> <span class="chip todo">Tugas</span> <span class="sys c-pbph">PBPH</span> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span></div>
+<h4 class="head">Fact status izin harian dengan masa berlaku SK</h4>
+<div class="subs"><div class="subhead">Sub-tugas · 1 dari 3 selesai</div><ul class="sublist"><li class="subrow"><div class="subline"><span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span> <span class="subid">PBPH-T80-1</span><span class="subtask">Hitung masa berlaku SK per izin dari kolom tanggal</span> <span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div><div class="subres">Selesai 2026-12-05 · 2 baris tidak cocok</div><details class="tech subdet"><summary>Langkah</summary><pre>Sumber: tabel sk_wilayah_kph, read-only.
+1. Ambil tanggal berlaku dari kolom masa_berlaku.
+2. Bandingkan dengan tanggal hari ini.
+</pre></details></li><li class="subrow"><div class="subline"><span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span> <span class="subid">PBPH-T80-2</span><span class="subtask">Tulis aturan status <strong>kedaluwarsa</strong> di pipeline</span> <span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div></li><li class="subrow"><div class="subline"><span class="chip wait"><i aria-hidden="true">◷</i>Menunggu</span> <span class="subid">PBPH-T80-3</span><span class="subtask">Tampilkan status di halaman PBPH</span></div><div class="subres">Menunggu <a class="ref ok" href="#w-pbph-t79"><i aria-hidden="true">✓</i>PBPH-T79</a></div></li></ul></div>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+<article class="card done" id="w-pbph-a43" data-f-owner="|sysfo|DevOps|" data-f-src="|-|" data-f-status="|ok|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A43</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span></div>
+<h4 class="head">Pengaturan database PBPH agar perubahan data tertangkap secara realtime sudah dipasang.</h4>
+<p class="fld"><b>Masalahnya.</b> Database sumber perlu pengaturan khusus dan izin baca.</p>
+<p class="fld"><b>Dampaknya.</b> Jalur realtime PBPH sudah terbukti dengan data uji.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">sysfo</span> <span class="own">DevOps</span> Sudah selesai 2026-10-22.</div>
+<p><img src="img/pbph-a43-uji.png" alt="Hasil uji realtime"></p>
+<h2 class="feedback-head">Feedback</h2>
+<ul>
+<li><input disabled="" type="checkbox"> 2026-12-04 09:15 · Tolong cantumkan tanggal uji realtime di kartu ini.</li>
+<li><input checked="" disabled="" type="checkbox"> 2026-11-28 16:40 · Owner di kartu ini sudah benar.</li>
+</ul>
+</article>
+<article class="card done" id="w-pbph-a57" data-f-owner="|PM|" data-f-src="|2026-10-26 new|" data-f-status="|ok|" data-f-system="|pbph|" data-f-type="|action|"><div class="chead"><span class="cid">PBPH-A57</span> <span class="eid eid-new">E-18 · baru · 2026-10-26</span> <span class="chip todo">Aksi</span> <span class="sys c-pbph">PBPH</span> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai (2026-10-28)</span></div>
+<h4 class="head">PM perlu memutuskan apakah sumber layer Peta Interaktif masuk scope, dan di fase mana.</h4>
+<p class="fld"><b>Masalahnya.</b> Peta Interaktif (chart 911) membaca tabel buatan BI.</p>
+<p class="fld"><b>Dampaknya.</b> Chart 911 tetap bergantung pada geometri yang BI sederhanakan sendiri.</p>
+<div class="fld ask"><b>Yang diminta.</b> <span class="own">PM</span> Diputuskan 2026-10-28: masuk scope. <span class="wlab">Widget:</span> <span class="wchip">911</span></div>
+<div class="rel"><span class="rlab">Terkait</span><a class="ref prog" href="#d-pbph-d1"><i aria-hidden="true">▶</i>PBPH-D1</a></div>
+</article>
+<article class="card done" id="w-pbph-t79" data-f-owner="|agent|" data-f-src="|-|" data-f-status="|ok|" data-f-system="|pbph|" data-f-type="|task|"><div class="chead"><span class="cid">PBPH-T79</span> <span class="chip todo">Tugas</span> <span class="sys c-pbph">PBPH</span> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span></div>
+<h4 class="head">Dimensi provinsi dan perusahaan</h4>
+<div class="who"><span class="own mach"><i class="mk" role="img" aria-label="mesin" title="mesin">⚙︎</i> agent</span></div>
+</article>
+</div>
+</div>
+<figure class="dagfig"><div class="scroll"><svg class="dag" width="644" height="182" viewBox="0 0 644 182" role="img" aria-label="Dependensi item kerja; kotak putus-putus berada di luar bagian ini. 5 kartu"><defs><marker id="dag-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><path class="e done" d="M180 91C208 91 208 31 234 31" marker-end="url(#dag-arrow)"/><path class="e done" d="M180 151C208 151 208 31 234 31" marker-end="url(#dag-arrow)"/><path class="e done" d="M180 91C322 91 322 31 462 31" marker-end="url(#dag-arrow)"/><path class="e" d="M408 31C436 31 436 31 462 31" marker-end="url(#dag-arrow)"/><path class="e" d="M180 31C322 31 322 31 462 31" marker-end="url(#dag-arrow)"/><a href="#w-pbph-i73"><title>PBPH-I73 · Enam pembaruan data PBPH gagal; perbaikannya sudah terpasang tetapi belum terbukti saat ada kegagalan sungguhan. · agent (mesin)</title><rect class="n warn c-pbph k-issue" x="8" y="8" width="172" height="46" rx="23"/><text class="nid" x="24" y="26">! <tspan class="k-issue">▲</tspan> PBPH-I73</text><text class="nt" x="24" y="44">⚙︎ agent · Terbuka</text></a><a href="#w-pbph-t79"><title>PBPH-T79 · Dimensi provinsi dan perusahaan · agent (mesin)</title><rect class="n ok c-pbph" x="8" y="68" width="172" height="46" rx="7"/><text class="nid" x="18" y="86">✓ PBPH-T79</text><text class="nt" x="18" y="104">⚙︎ agent · Selesai</text></a><a href="#w-pbph-t80"><title>PBPH-T80 · Fact status izin harian dengan masa berlaku SK · agent (mesin)</title><rect class="n prog c-pbph" x="236" y="8" width="172" height="46" rx="7"/><text class="nid" x="246" y="26">▶ PBPH-T80</text><text class="nt" x="246" y="44">⚙︎ agent · Dikerjakan</text></a><a href="#w-pbph-t81"><title>PBPH-T81 · Repoint widget 901 dan 902 · agent (mesin)</title><rect class="n warn c-pbph" x="464" y="8" width="172" height="46" rx="7"/><text class="nid" x="474" y="26">! PBPH-T81</text><text class="nt" x="474" y="44">⚙︎ agent · Terbuka</text></a><a href="#w-pbph-t82"><title>PBPH-T82 · Snapshot awal (di luar bagian tiket) · agent (mesin)</title><rect class="n ok c-pbph ghost" x="8" y="128" width="172" height="46" rx="7"/><text class="nid" x="18" y="146">✓ PBPH-T82</text><text class="nt" x="18" y="164">⚙︎ agent · Selesai</text></a></svg></div><div class="dagkey"><div class="dkg"><ul><li><a class="dk-id" href="#w-pbph-i73">PBPH-I73</a> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span> <span class="dk-t">Enam pembaruan data PBPH gagal; perbaikannya sudah terpasang tetapi belum terbukti saat ada kegagalan sungguhan.</span></li><li><a class="dk-id" href="#w-pbph-t79">PBPH-T79</a> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span> <span class="dk-t">Dimensi provinsi dan perusahaan</span></li><li><a class="dk-id" href="#w-pbph-t80">PBPH-T80</a> <span class="chip prog"><i aria-hidden="true">▶</i>Dikerjakan</span> <span class="dk-t">Fact status izin harian dengan masa berlaku SK</span></li><li><a class="dk-id" href="#w-pbph-t81">PBPH-T81</a> <span class="chip warn"><i aria-hidden="true">!</i>Terbuka</span> <span class="dk-t">Repoint widget 901 dan 902</span></li><li><a class="dk-id" href="#w-pbph-t82">PBPH-T82</a> <span class="chip ok"><i aria-hidden="true">✓</i>Selesai</span> <span class="dk-t">Snapshot awal (di luar bagian tiket)</span></li></ul></div></div><figcaption>Dependensi item kerja; kotak putus-putus berada di luar bagian ini.</figcaption></figure>
+</section>
+<section id="s05a"><h2><span class="no">03.1</span> Rekonsiliasi status izin</h2>
+<figure class="tblfig"><figcaption>Jumlah izin aktif di pusat, akhir tahun</figcaption><div class="scroll"><table class="tbl"><thead><tr><th>Tahun</th><th>Dashboard sekarang</th><th>Seharusnya</th><th>Selisih</th><th>Status</th></tr></thead><tbody><tr><td>2024</td><td>374</td><td>378</td><td>4</td><td><span class="chip warn"><i aria-hidden="true">!</i>Selisih kecil</span></td></tr><tr><td>2025</td><td>369</td><td>375</td><td>6</td><td><span class="chip warn"><i aria-hidden="true">!</i>Selisih kecil</span></td></tr><tr><td>2026</td><td>342</td><td>342</td><td>0</td><td><span class="chip ok"><i aria-hidden="true">✓</i>Cocok</span></td></tr><tr><td>2025, revisi</td><td><strong>371</strong></td><td>375</td><td>4 (lihat <a class="ref warn" href="#w-pbph-a53"><i aria-hidden="true">!</i>PBPH-A53</a>)</td><td></td></tr></tbody></table></div></figure>
+<figure class="bars"><div class="brow"><span class="blab">Hitungan BI</span><span class="btrack"><span class="bfill" style="width:99.6%"></span></span><span class="bval">367 izin</span></div><div class="brow"><span class="blab">Acuan lama BI</span><span class="btrack"><span class="bfill" style="width:92.3%"></span></span><span class="bval">340 izin</span></div><div class="brow hi"><span class="blab">Data kami</span><span class="btrack"><span class="bfill" style="width:100.0%"></span></span><span class="bval">368,5 izin</span></div><figcaption>Izin aktif 2025 menurut sumber.</figcaption></figure>
+<figure class="flow"><div class="flow-lane"><ol class="flow-row"><li class="flow-step"><div class="flow-box"><span class="flow-title"><span>Tabel sumber</span></span><span class="flow-text"><code>sumber.public.kinerja</code></span></div></li><li class="flow-step"><span class="flow-edge">00:00 WIB</span><div class="flow-box"><span class="flow-title"><span>Batch harian</span></span></div></li><li class="flow-step"><span class="flow-edge">98,9 %</span><div class="flow-box warn"><span class="flow-title"><i aria-hidden="true">!</i><span>Snapshot status</span></span><span class="flow-text">cek oleh <a class="ref warn" href="#w-pbph-a53"><i aria-hidden="true">!</i>PBPH-A53</a></span></div></li><li class="flow-step"><span class="flow-edge">&gt; kutip</span><div class="flow-box"><span class="flow-title"><span>1. Verifikasi</span></span></div></li><li class="flow-step"><div class="flow-box unk"><span class="flow-title"><span>Pemicu</span></span><span class="flow-text">tidak diketahui</span></div></li></ol></div><figcaption>Rantai data dari sumber ke dashboard.</figcaption></figure>
+<figure class="flow"><div class="flow-lane"><div class="flow-name">Jalur kami</div><ol class="flow-row"><li class="flow-step"><div class="flow-box"><span class="flow-title"><span>sumber yang sama</span></span></div></li><li class="flow-step"><span class="flow-edge">pivot</span><div class="flow-box"><span class="flow-title"><span><code>status_snapshot</code></span></span></div></li></ol></div><div class="flow-lane"><div class="flow-name">Jalur BI</div><ol class="flow-row"><li class="flow-step"><div class="flow-box"><span class="flow-title"><span>sumber yang sama</span></span></div></li><li class="flow-step"><span class="flow-edge">dedup, revisi tertinggi</span><div class="flow-box ok"><span class="flow-title"><i aria-hidden="true">✓</i><span>bi_status</span></span></div></li></ol></div><figcaption>Dua jalur dari sumber yang sama.</figcaption></figure>
+<figure class="diff"><figcaption>Kolom baru di akhir OBT, potongan file.</figcaption><div class="dbox"><div class="dhead"><span class="lang">SQL</span><span class="dstat"><span class="dadd">+3</span> <span class="ddel">−1</span></span></div><div class="dscroll"><div class="dgrid"><div class="dl dcols"><span class="dfrom">1a2b3c4^1</span><span class="dto">1a2b3c4</span></div><div class="dl"><span class="dn">40</span><span class="ds"></span><span class="dc">    kolom_a,</span><span class="dn">40</span><span class="ds"></span><span class="dc">    kolom_a,</span></div><div class="dl"><span class="dn del">41</span><span class="ds del">−</span><span class="dc del">    kolom_sub</span><span class="dn add">41</span><span class="ds add">&#43;</span><span class="dc add">    kolom_sub<mark>,</mark></span></div><div class="dl"><span class="dn gap"></span><span class="ds gap"></span><span class="dc gap"></span><span class="dn add">42</span><span class="ds add">&#43;</span><span class="dc add">    jenis_pengajuan,</span></div><div class="dl"><span class="dn gap"></span><span class="ds gap"></span><span class="dc gap"></span><span class="dn add">43</span><span class="ds add">&#43;</span><span class="dc add">    uraian_jenis_pengajuan</span></div><div class="dl"><span class="dn">42</span><span class="ds"></span><span class="dc"><span class="hl-k">from</span> <span class="hl-t">{{</span> <span class="hl-v">ref</span>(<span class="hl-s">&#39;fact_permohonan&#39;</span>) <span class="hl-t">}}</span></span><span class="dn">44</span><span class="ds"></span><span class="dc"><span class="hl-k">from</span> <span class="hl-t">{{</span> <span class="hl-v">ref</span>(<span class="hl-s">&#39;fact_permohonan&#39;</span>) <span class="hl-t">}}</span></span></div></div></div></div></figure>
+<figure class="diff"><div class="dbox"><div class="dhead"><span class="lang">SQL</span><span class="dstat"><span class="dadd">+2</span> <span class="ddel">−0</span></span></div><div class="dscroll"><div class="dgrid"><div class="dl dcols"><span class="dfrom">(file belum ada)</span><span class="dto">5d6e7f8</span></div><div class="dl"><span class="dn gap"></span><span class="ds gap"></span><span class="dc gap"></span><span class="dn add">1</span><span class="ds add">&#43;</span><span class="dc add"><span class="hl-k">ALTER</span> <span class="hl-k">TABLE</span> obt_permohonan</span></div><div class="dl"><span class="dn gap"></span><span class="ds gap"></span><span class="dc gap"></span><span class="dn add">2</span><span class="ds add">&#43;</span><span class="dc add">    <span class="hl-k">ADD</span> <span class="hl-k">COLUMN</span> <span class="hl-k">IF</span> <span class="hl-k">NOT</span> <span class="hl-k">EXISTS</span> jenis_pengajuan <span class="hl-k">Nullable</span>(Int64);</span></div></div></div></div></figure>
+<figure class="bars"><ul class="bkey"><li><i class="sw ser0" aria-hidden="true"></i>2025</li><li><i class="sw ser1" aria-hidden="true"></i>2026</li></ul><div class="brow"><span class="blab">Puhh</span><span class="btrack"><span class="bfill stk" style="width:100.0%"><span class="seg ser0" style="width:47.1%" title="2025: 120"></span><span class="seg ser1" style="width:52.9%" title="2026: 135"></span></span></span><span class="bval">255 izin</span></div><div class="brow"><span class="blab">Pashut</span><span class="btrack"><span class="bfill stk" style="width:67.5%"><span class="seg ser0" style="width:46.5%" title="2025: 80"></span><span class="seg ser1" style="width:53.5%" title="2026: 92"></span></span></span><span class="bval">172 izin</span></div><div class="brow"><span class="blab">PBPH</span><span class="btrack"><span class="bfill stk" style="width:23.5%"><span class="seg ser0" style="width:100.0%" title="2025: 60"></span><span class="seg ser1" style="width:0.0%" title="2026: 0"></span></span></span><span class="bval">60 izin</span></div><figcaption>Izin aktif per sumber, 2025 dan 2026, bertumpuk.</figcaption></figure>
+<figure class="bars"><ul class="bkey"><li><i class="sw ser0" aria-hidden="true"></i>Hitungan BI</li><li><i class="sw ser1" aria-hidden="true"></i>Data kami</li></ul><div class="brow grp"><span class="blab">Puhh</span><span class="bgrp"><span class="bsub"><span class="btrack"><span class="bfill ser0" style="width:100.0%" title="Hitungan BI: 120"></span></span><span class="bval">120 izin</span></span><span class="bsub"><span class="btrack"><span class="bfill ser1" style="width:98.8%" title="Data kami: 118,5"></span></span><span class="bval">118,5 izin</span></span></span></div><div class="brow grp"><span class="blab">Pashut</span><span class="bgrp"><span class="bsub"><span class="btrack"><span class="bfill ser0" style="width:66.7%" title="Hitungan BI: 80"></span></span><span class="bval">80 izin</span></span><span class="bsub"><span class="btrack"><span class="bfill ser1" style="width:76.7%" title="Data kami: 92"></span></span><span class="bval">92 izin</span></span></span></div><figcaption>Izin aktif menurut sumber, hitungan BI dan data kami.</figcaption></figure>
+<details class="tblfold"><summary>Bukti query (read-only)</summary><div class="scroll"><table class="tbl"><thead><tr><th>Query</th><th>Baris</th></tr></thead><tbody><tr><td><code>status_snapshot</code></td><td>375</td></tr><tr><td>1. cek manual</td><td>0</td></tr></tbody></table></div></details>
+</section>
+</main>
+</div>
+<button type="button" id="ffab" class="ffab" aria-expanded="false" hidden>Filter<span class="fbadge" hidden></span></button>
+<script>(function(){
+var t=document.getElementById("navtoggle"),n=document.getElementById("nav");
+if(t&&n)t.addEventListener("click",function(){t.setAttribute("aria-expanded",n.classList.toggle("open"))});
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){
+var c=b.parentNode.querySelector("code");if(!c||!navigator.clipboard)return;
+navigator.clipboard.writeText(c.textContent).then(function(){var l=b.textContent;b.textContent="✓";setTimeout(function(){b.textContent=l},1200)})})});
+// slug turns a filter value into a file-name part: accents folded, then lowercase a-z0-9 joined by "-".
+function slug(v){return v.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+// part names a filter dimension: "all" when nothing is selected, "none" for a selected value with no name (tanpa owner).
+function part(vs){if(!vs||!vs.length)return "all";return vs.map(function(v){return slug(v)||"none"}).join("-")}
+function pad(n){return (n<10?"0":"")+n}
+// The export converts the rendered card back to Markdown.
+var BLOCK=/^(P|DIV|UL|OL|PRE|TABLE|BLOCKQUOTE|H[1-6]|DETAILS|FIGURE|FIGCAPTION|SECTION|DL|DD|DT)$/;
+function hashes(n){return new Array(n+1).join("#")}
+function ownText(n){var s="";n.childNodes.forEach(function(c){if(c.nodeType===3)s+=c.nodeValue});return s.replace(/\s+/g," ").trim()}
+// wrap puts a emphasis marker around s, outside any surrounding space.
+function wrap(m,s){var t=s.trim();if(!t)return s;return s.match(/^\s*/)[0]+m+t+m+s.match(/\s*$/)[0]}
+function inl(n){var s="";n.childNodes.forEach(function(c){s+=inlNode(c)});return s}
+function inlNode(c){
+if(c.nodeType===3)return c.nodeValue.replace(/\s+/g," ");
+if(c.nodeType!==1)return "";
+var t=c.tagName,k=c.getAttribute("class")||"";
+if(t==="BR")return "  \n";
+if(t==="STRONG"||t==="B")return wrap("**",inl(c));
+if(t==="EM"||(t==="I"&&!c.hasAttribute("aria-hidden")))return wrap("*",inl(c));
+if(t==="CODE")return "`"+c.textContent+"`";
+// [[ID]] renders as a link with a status chip; the chip's symbol is not part of the reference.
+if(t==="A"&&/(^|\s)ref(\s|$)/.test(k))return "[["+ownText(c)+"]]";
+if(t==="A")return "["+inl(c)+"]("+c.getAttribute("href")+")";
+// A status chip is `*symbol*Label`, the source form of a table status cell.
+if(t==="SPAN"&&/(^|\s)chip(\s|$)/.test(k)){var i=c.querySelector("i");return i?"*"+i.textContent+"*"+ownText(c):ownText(c)}
+return inl(c);
+}
+// blocks converts the children of n: runs of inline nodes become one paragraph; the card's own
+// header parts and the details summary (a UI label) are left out.
+function blocks(n){var out=[],run="";
+function flush(){var s=run.trim();if(s)out.push(s);run=""}
+n.childNodes.forEach(function(c){
+if(c.nodeType===1&&(c.tagName==="SUMMARY"||c.matches(".chead,.head,.who,.fb")))return;
+if(c.nodeType===1&&BLOCK.test(c.tagName)){flush();var b=block(c);if(b)out.push(b);return}
+run+=inlNode(c)});
+flush();return out.join("\n\n")}
+function hasBlock(el){return Array.from(el.children).some(function(c){return BLOCK.test(c.tagName)})}
+function block(el){var t=el.tagName;
+// Body headings go one level below the card title (###), so the item nests under its ## ID.
+if(/^H[1-6]$/.test(t))return hashes(Math.min(Number(t.charAt(1))+1,6))+" "+inl(el).trim();
+if(t==="P")return inl(el).trim();
+if(t==="UL"||t==="OL")return listMd(el);
+if(t==="BLOCKQUOTE")return blocks(el).split("\n").map(function(l){return l?"> "+l:">"}).join("\n");
+if(t==="PRE")return fence(el,"");
+if(t==="TABLE")return table(el);
+if(t==="DL"){var kv=[],key="";Array.from(el.children).forEach(function(c){if(c.tagName==="DT")key=inl(c).trim();else if(c.tagName==="DD")kv.push("- **"+key+":** "+inl(c).trim())});return kv.join("\n")}
+if(t==="DETAILS"){
+// A ```details block renders as a summary and a code block; its source fence is kept.
+var pre=el.querySelector("pre");
+if(pre)return fence(pre,"details");
+// A table's fold keeps its caption in the summary; other folds keep no summary text.
+if(el.classList.contains("tblfold")){var sm=el.querySelector("summary");return [sm?inl(sm).trim():"",blocks(el)].filter(Boolean).join("\n\n")}
+return blocks(el)}
+// An option is one line: title, what happens, risk and the recommended mark, separated by spaces.
+if(el.classList.contains("opt"))return Array.from(el.childNodes).map(function(c){return inlNode(c).trim()}).filter(Boolean).join(" ");
+// A callout keeps its kind and title as `> [!kind] Title`, its body quoted below.
+if(el.classList.contains("callout")){
+var kind=Array.from(el.classList).filter(function(k){return k!=="callout"})[0]||"note",cl=el.cloneNode(true),tt=cl.querySelector(":scope > b");
+var title=tt?inl(tt).trim():"";if(tt)tt.remove();
+var body=blocks(cl),lines=["> [!"+kind+"] "+title];
+if(body)lines.push(">",body.split("\n").map(function(l){return l?"> "+l:">"}).join("\n"));
+return lines.join("\n")}
+if(hasBlock(el))return blocks(el);
+return inl(el).trim();
+}
+function listMd(el){var ord=el.tagName==="OL",n=0;
+return Array.from(el.children).filter(function(c){return c.tagName==="LI"}).map(function(li){n++;
+var m=ord?n+". ":"- ",ind=new Array(m.length+1).join(" "),cb=li.querySelector(":scope>input[type=checkbox]"),body=(cb?(cb.checked?"[x] ":"[ ] "):"")+blocks(li);
+return body.split("\n").map(function(l,i){return i===0?m+l:(l?ind+l:"")}).join("\n")}).join("\n")}
+// fence writes a code block; prefix is "details" for a ```details block, the language follows it.
+function fence(pre,prefix){var code=pre.querySelector("code"),txt=(code||pre).textContent.replace(/\n$/,""),m=code&&code.className.match(/language-(\S+)/);
+var info=prefix+(m?(prefix?" ":"")+m[1]:""),f=txt.indexOf("```")>=0?"````":"```";
+return f+info+"\n"+txt+"\n"+f}
+function table(t){var rows=Array.from(t.querySelectorAll("tr")).map(function(tr){return Array.from(tr.children).map(function(c){return inl(c).replace(/\s+/g," ").trim().replace(/\|/g,"\\|")})});
+if(!rows.length)return "";
+var w=Math.max.apply(null,rows.map(function(r){return r.length}));
+rows=rows.map(function(r){while(r.length<w)r.push("");return r});
+var row=function(r){return "| "+r.join(" | ")+" |"};
+return [row(rows[0]),row(rows[0].map(function(){return "---"}))].concat(rows.slice(1).map(row)).join("\n")}
+// item is one card as a Markdown item: IDs and metadata from the card's labels and data-f-* values,
+// then the title and body.
+function item(c){
+var id=c.querySelector(".cid").textContent.trim(),eid=c.querySelector(".eid"),ext="-",upd="-";
+if(eid){var p=eid.textContent.split(" · ");ext=p[0];upd=p.slice(1).join(" · ")||"-"}
+var chips=c.querySelectorAll(".chead > .chip"),chip=chips[chips.length-1],kind=c.id.charAt(0)==="d"?"decision":(c.getAttribute("data-f-type")||"").split("|").filter(Boolean)[0]||"work",sys=c.querySelector(".sys"),owners=(c.getAttribute("data-f-owner")||"").split("|").filter(Boolean),head=c.querySelector(".head");
+var body=blocks(c);
+return "## "+id+"\n\n- **External ID:** "+ext+"\n- **Internal ID:** "+id+"\n- **Kind:** "+kind+
+"\n- **Status:** "+(chip?ownText(chip):"-")+"\n- **System:** "+(sys?sys.textContent.trim():"-")+"\n- **Owner:** "+(owners.length?owners.join(", "):"-")+
+"\n- **Update:** "+upd+"\n\n### "+(head?inl(head).trim():"")+(body?"\n\n"+body:"")}
+function save(text,name){var u=URL.createObjectURL(new Blob([text],{type:"text/markdown;charset=utf-8"})),a=document.createElement("a");
+a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}
+// cardByID is the card whose ID is k, ignoring case.
+function cardByID(k){k=k.toUpperCase();return Array.prototype.find.call(document.querySelectorAll("article.card"),function(c){return c.querySelector(".cid").textContent.trim().toUpperCase()===k})||null}
+// jump shows the card named in the search box (a leading # is optional). A card hidden by its block's filter gets that
+// filter cleared first; then the card is scrolled to and flashed. A key with no card says so in the message line.
+function jump(inp,msg){var k=inp.value.replace(/^\s*#/,"").trim();msg.textContent="";if(!k)return;
+var c=cardByID(k);if(!c){msg.textContent=inp.getAttribute("data-nf")+": #"+k;return}
+if(c.hidden)F.forEach(function(f){if(f.blk.contains(c))f.clear()});
+c.scrollIntoView({block:"center",behavior:"instant"});c.classList.add("hit");setTimeout(function(){c.classList.remove("hit")},1500)}
+var fab=document.getElementById("ffab"),badge=fab&&fab.querySelector(".fbadge"),F=[],cur=-1,open=false,busy=false;
+document.querySelectorAll(".fblock").forEach(function(blk,i){
+var panel=blk.querySelector(".fpanel"),opener=blk.querySelector(".fopen"),list=blk.querySelector(".cards"),sels=panel.querySelectorAll("select"),btns=panel.querySelectorAll("button.fbtn"),out=panel.querySelector(".fcount"),reset=panel.querySelector(".freset"),dl=panel.querySelector(".fdl"),close_=panel.querySelector(".fclose");
+var cards=list.querySelectorAll(".card");
+panel.id="fpanel-"+i;
+opener.hidden=false;
+// picked maps a dimension to its chosen values: a card matches a dimension if it has any of them (OR),
+// and all picked dimensions (AND).
+function picked(){var m={};function add(k,v){(m[k]=m[k]||[]).push(v)}
+sels.forEach(function(s){if(s.value)add(s.getAttribute("data-f"),s.value)});
+btns.forEach(function(b){if(b.getAttribute("aria-pressed")==="true")add(b.getAttribute("data-f"),b.getAttribute("data-v"))});
+return m}
+// exportFile is the block's cards that pass the filter as Markdown, named {project}-{assignee}-export-YYYYMMDD.md:
+// project is the system filter, assignee the owner filter.
+function exportFile(){var m=picked(),d=new Date(),iso=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),items=[];
+cards.forEach(function(c){if(!c.hidden)items.push(item(c))});
+var fl=Object.keys(m).map(function(k){return k+"="+m[k].join(",")}).join(", ");
+var text="# "+panel.querySelector("h3").textContent+"\n\nExported "+iso+" · "+items.length+" items\nFilter: "+(fl||"none")+"\n\n"+items.join("\n\n")+"\n";
+return {text:text,name:part(m.system)+"-"+part(m.owner)+"-export-"+iso.replace(/-/g,"")+".md"}}
+// apply(user): user is true for a change made in the panel; then a block that the change
+// shrank out of the viewport is scrolled back to its start (instantly, so place() sees it there),
+// and place() keeps this block for that call.
+function apply(user){var m=picked(),keys=Object.keys(m),n=0;
+cards.forEach(function(c){var ok=keys.every(function(k){var a=c.getAttribute("data-f-"+k)||"";return m[k].some(function(v){return a.indexOf("|"+v+"|")>=0})});c.hidden=!ok;if(ok)n++});
+var on=keys.length>0;
+out.textContent=on?n+" "+out.getAttribute("data-of")+" "+cards.length:"";reset.hidden=!on;
+if(user){var r=blk.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)blk.scrollIntoView({block:"start",behavior:"instant"})}
+place(user?i:-1)}
+sels.forEach(function(s){s.addEventListener("change",function(){apply(true)})});
+btns.forEach(function(b){b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");apply(true)})});
+function clearAll(){sels.forEach(function(s){s.value=""});btns.forEach(function(b){b.setAttribute("aria-pressed","false")})}
+reset.addEventListener("click",function(){clearAll();apply(true)});
+var q=panel.querySelector(".fq"),qm=panel.querySelector(".fqmsg");
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();jump(q,qm)}});
+dl.addEventListener("click",function(){var f=exportFile();save(f.text,f.name)});
+close_.addEventListener("click",function(){close(back())});
+opener.addEventListener("click",function(){blk.scrollIntoView({block:"start",behavior:"instant"});openPanel(i)});
+// Tab or Shift+Tab out of the panel closes it; the browser has already moved focus.
+panel.addEventListener("focusout",function(e){var t=e.relatedTarget;if(open&&!busy&&t&&!panel.contains(t)&&!fab.contains(t)&&!(t.closest&&t.closest(".fopen")))close(null)});
+F.push({blk:blk,panel:panel,opener:opener,heading:panel.querySelector("h3"),apply:apply,clear:function(){clearAll();apply(false)},
+first:function(){return panel.querySelector("select,button.fbtn")||close_},
+active:function(){return [].filter.call(sels,function(s){return s.value}).length+[].filter.call(btns,function(b){return b.getAttribute("aria-pressed")==="true"}).length}});
+});
+// The block in view is the one with the most of its height inside the viewport. A block whose
+// cards are all filtered out has no height, so it counts when its top edge is in view. While the
+// panel is open it keeps its block as long as that block is still in view.
+function inView(f){var r=f.blk.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+function pick(){if(open&&cur>=0&&inView(F[cur]))return cur;
+var best=-1,bh=-1;F.forEach(function(f,i){if(!inView(f))return;var r=f.blk.getBoundingClientRect();
+var h=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(h>bh){bh=h;best=i}});return best}
+// place shows the button only while a filtered block is in view and points the panel and the
+// badge at that block. An open panel follows the block in view; focus moves with it.
+// pin, when given, is the block to keep (a change or an explicit open made it the block of interest).
+function place(pin){var i=pin>=0?pin:pick();
+if(i<0){var to=null,lost=open&&cur>=0&&F[cur].panel.contains(document.activeElement);
+// Focus was in the panel: return it to the block's trigger if that is on screen, else drop it
+// (a trigger far off screen would make the next Tab jump back to it).
+if(lost){var o=F[cur].opener.getBoundingClientRect();if(o.bottom>0&&o.top<innerHeight)to=F[cur].opener;else document.activeElement.blur()}
+cur=-1;fab.hidden=true;close(to);return}
+fab.hidden=false;
+if(i!==cur){var moved=open&&cur>=0&&F[cur].panel.contains(document.activeElement);
+busy=true;cur=i;F.forEach(function(f,j){f.panel.hidden=!(open&&j===i)});
+fab.setAttribute("aria-controls",F[i].panel.id);
+if(moved)F[i].heading.focus({preventScroll:true});busy=false}
+var n=F[i].active();badge.textContent=n;badge.hidden=!n}
+function back(){return fab.hidden?F[cur].opener:fab}
+// openPanel focuses the panel before placing it, and place(i) keeps block i while it is open.
+function openPanel(i){if(i===undefined)i=cur;if(i<0)return;busy=true;cur=i;open=true;F.forEach(function(f,j){f.panel.hidden=j!==i});busy=false;
+fab.setAttribute("aria-expanded","true");F[i].first().focus({preventScroll:true});place(i)}
+// close sets open first, so focus leaving the hidden panel does not re-enter here.
+function close(to){if(!open)return;open=false;F.forEach(function(f){f.panel.hidden=true});fab.setAttribute("aria-expanded","false");if(to)to.focus({preventScroll:true})}
+if(fab&&F.length){
+// Filters restored by the browser (form state on reload or back) are applied once the page is up.
+F.forEach(function(f){f.apply(false)});
+addEventListener("pageshow",function(){F.forEach(function(f){f.apply(false)})});
+fab.addEventListener("click",function(){if(open)close(fab);else openPanel()});
+document.addEventListener("click",function(e){if(!open)return;var t=e.target;if(F[cur].panel.contains(t)||fab.contains(t)||(t.closest&&t.closest(".fopen")))return;close(null)});
+document.addEventListener("keydown",function(e){if(open&&e.key==="Escape")close(back())});
+var queued=false;
+function queue(){if(!queued){queued=true;requestAnimationFrame(function(){queued=false;place()})}}
+addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue)}
+})();
+</script>
+</body>
+</html>

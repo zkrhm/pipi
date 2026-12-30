@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/lintas/page.md",
+      "line": 26,
+      "field": "type",
+      "message": "type narrows work items only",
+      "hint": "a decision has no type; use kind: work, or remove type:"
+    }
+  ]
+}

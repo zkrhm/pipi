@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "themes/phl.yaml",
+      "line": 12,
+      "field": "machines",
+      "value": "agent",
+      "message": "machine owner \"agent\" is listed twice"
+    }
+  ]
+}

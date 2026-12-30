@@ -1,0 +1,12 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use: [STANDARD]
+  # Every mutation answers with the same WriteResult: one shape for one kind of
+  # outcome beats six identical messages, so the per-RPC response rules are off.
+  except:
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_RESPONSE_STANDARD_NAME
+breaking:
+  use: [FILE]

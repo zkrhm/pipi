@@ -1,0 +1,43 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 21,
+      "card": "PBPH-A43",
+      "field": "status",
+      "value": "selesai",
+      "allowed": [
+        "bad",
+        "warn",
+        "wait",
+        "prog",
+        "ok",
+        "na"
+      ],
+      "message": "unknown status \"selesai\"",
+      "hint": "\"Selesai\" flow steps use status: ok"
+    },
+    {
+      "code": "unknown_value",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A43.md",
+      "line": 27,
+      "card": "PBPH-A43",
+      "field": "status",
+      "value": "Selesai",
+      "allowed": [
+        "bad",
+        "warn",
+        "wait",
+        "prog",
+        "ok",
+        "na"
+      ],
+      "message": "unknown status \"Selesai\"",
+      "hint": "\"Selesai\" flow steps use status: ok"
+    }
+  ]
+}

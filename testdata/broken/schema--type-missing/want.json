@@ -1,0 +1,41 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A84.md",
+      "line": 3,
+      "card": "PBPH-A84",
+      "field": "type",
+      "allowed": [
+        "action",
+        "issue",
+        "ticket",
+        "task",
+        "subtask",
+        "bug"
+      ],
+      "message": "work item has no type",
+      "hint": "add type: with one of the allowed values"
+    },
+    {
+      "code": "schema",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A88.md",
+      "line": 3,
+      "card": "PBPH-A88",
+      "field": "type",
+      "allowed": [
+        "action",
+        "issue",
+        "ticket",
+        "task",
+        "subtask",
+        "bug"
+      ],
+      "message": "work item has no type",
+      "hint": "add type: with one of the allowed values"
+    }
+  ]
+}

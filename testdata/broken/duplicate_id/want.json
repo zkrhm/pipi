@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "diagnostics": [
+    {
+      "code": "duplicate_id",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A53.md",
+      "line": 2,
+      "card": "PBPH-A53",
+      "field": "id",
+      "value": "PBPH-A53",
+      "message": "id \"PBPH-A53\" is also used in dirjen/pbph/items/PBPH-A58.md",
+      "hint": "IDs are unique across the workspace; allocate a new one with pipi new"
+    },
+    {
+      "code": "duplicate_id",
+      "level": "error",
+      "file": "dirjen/pbph/items/PBPH-A58.md",
+      "line": 2,
+      "card": "PBPH-A53",
+      "field": "id",
+      "value": "PBPH-A53",
+      "message": "id \"PBPH-A53\" is also used in dirjen/pbph/items/PBPH-A53.md",
+      "hint": "IDs are unique across the workspace; allocate a new one with pipi new"
+    }
+  ]
+}
